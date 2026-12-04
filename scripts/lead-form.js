@@ -38,6 +38,13 @@
       : {};
   }
 
+  // País del sitio desde el que llega el lead (lo define shared-layout.js).
+  function getSiteCountry() {
+    return window.clickieSite && window.clickieSite.countryLabel
+      ? window.clickieSite.countryLabel
+      : 'Chile';
+  }
+
   function appendAttribution(data, attribution) {
     Object.keys(attribution).forEach(function (key) {
       if (attribution[key]) {
@@ -188,6 +195,7 @@
       data.append('website', form.website.value);
       data.append('docId', docId);
       data.append('pagina', window.location.pathname);
+      data.append('pais', getSiteCountry());
       appendAttribution(data, getAttribution());
 
       fetch(ENDPOINT, { method: 'POST', body: data })
@@ -388,6 +396,7 @@
       data.append('origen', formType);
       data.append('website', form.website.value);
       data.append('pagina', window.location.pathname);
+      data.append('pais', getSiteCountry());
       appendAttribution(data, getAttribution());
 
       fetch(ENDPOINT, { method: 'POST', body: data })
