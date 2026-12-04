@@ -11,6 +11,89 @@
   var currentUrl = new URL(window.location.href);
   var ATTRIBUTION_STORAGE_KEY = "clickie_attribution";
 
+  // ─── País del sitio ───────────────────────────────────────────────
+  // Chile vive en la raíz y Perú bajo /pe/. Las páginas comunes (servicios,
+  // cotiza, blog, guías, historias, nosotros, cómo funciona) no tienen
+  // versión por país: usan el último país que visitó la persona, para
+  // que el menú, el CTA y los leads sigan en el país correcto.
+  // También aceptan ?pais=pe / ?pais=cl (útil para enlaces de campañas).
+  var COUNTRY_STORAGE_KEY = "clickie_country";
+  var COUNTRIES = {
+    cl: {
+      code: "cl",
+      label: "Chile",
+      shortLabel: "CL",
+      hreflang: "es-CL",
+      flagClass: "metric-flag--chile",
+      basePath: "",
+      // null = todas las páginas existen en este país
+      localPages: null,
+      // null = se muestran todas las historias
+      stories: null,
+      footerCopy: "Ayudamos a empresas en Chile y Latinoamérica a optimizar su consumo energético, logrando ahorros reales y operaciones más sostenibles."
+    },
+    pe: {
+      code: "pe",
+      label: "Perú",
+      shortLabel: "PE",
+      hreflang: "es-PE",
+      flagClass: "metric-flag--peru",
+      basePath: "pe/",
+      // Páginas que ya tienen versión peruana dentro de /pe/.
+      // Agregar aquí cada página nueva (ej. "cotiza.html", "servicios/ubm.html")
+      // para que el menú y el CTA apunten a ella en vez de a la de Chile.
+      localPages: ["index.html"],
+      // Historias de clientes que también operan en Perú.
+      stories: ["oxxo", "starbucks"],
+      footerCopy: "Ayudamos a empresas en Perú y Latinoamérica a optimizar su consumo energético, logrando ahorros reales y operaciones más sostenibles."
+    }
+  };
+  var SHARED_SECTIONS = /^(servicios\/|cotiza\.html|recursos\/|historias\/|nosotros|como-funciona\.html|blog\/|author\/)/;
+
+  function getRelativePath(url) {
+    var rootPathname = siteRootUrl.pathname;
+    var pathname = decodeURI(url.pathname);
+    return pathname.indexOf(decodeURI(rootPathname)) === 0
+      ? pathname.slice(decodeURI(rootPathname).length)
+      : pathname.replace(/^\//, "");
+  }
+
+  function readStoredCountry() {
+    try {
+      var stored = window.localStorage.getItem(COUNTRY_STORAGE_KEY);
+      return COUNTRIES[stored] ? stored : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storeCountry(code) {
+    try {
+      window.localStorage.setItem(COUNTRY_STORAGE_KEY, code);
+    } catch (error) {
+      // Sin almacenamiento disponible: el país se deduce solo de la URL.
+    }
+  }
+
+  var currentRelPath = getRelativePath(currentUrl);
+  var isPeruPath = /^pe(\/|$)/.test(currentRelPath);
+  var isSharedPage = !isPeruPath && SHARED_SECTIONS.test(currentRelPath);
+  var requestedCountry = (currentUrl.searchParams.get("pais") || "").toLowerCase();
+  var countryCode = isPeruPath ? "pe"
+    : !isSharedPage ? "cl"
+    : COUNTRIES[requestedCountry] ? requestedCountry
+    : (readStoredCountry() || "cl");
+  var country = COUNTRIES[countryCode];
+
+  if (!isSharedPage || COUNTRIES[requestedCountry]) {
+    storeCountry(countryCode);
+  }
+
+  window.clickieSite = {
+    country: country.code,
+    countryLabel: country.label
+  };
+
   function getAttributionData() {
     var query = currentUrl.searchParams;
     var campaignKeys = [
@@ -169,7 +252,7 @@
   function getPageGroup(pathname) {
     var path = normalizePath(pathname || window.location.pathname);
 
-    if (path === "/" || /\/index\.html$/.test(path)) {
+    if (path === "/" || path === "/pe" || /\/index\.html$/.test(path)) {
       return "home";
     }
 
@@ -252,7 +335,8 @@
       return mergeAnalyticsParams({
         page_group: getPageGroup(window.location.pathname),
         page_path: window.location.pathname,
-        page_title: document.title
+        page_title: document.title,
+        site_country: country.code
       }, params);
     };
 
@@ -278,6 +362,13 @@
 
     window.clickieAnalytics.trackLead = function (params) {
       window.clickieAnalytics.trackEvent("generate_lead", window.clickieAnalytics.getPageContext(params));
+    };
+
+    // Solicitudes comerciales enviadas desde la página de cotización.
+    // Se mantiene separado de generate_lead para poder medir cotizaciones
+    // sin incluir descargas de recursos u otros formularios.
+    window.clickieAnalytics.trackQuoteRequest = function (params) {
+      window.clickieAnalytics.trackEvent("quote_request", window.clickieAnalytics.getPageContext(params));
     };
 
     window.clickieAnalytics.trackDownload = function (params) {
@@ -371,8 +462,54 @@
     return new URL(path, siteRootUrl).href;
   }
 
+  // URL de una página en la versión del país actual. Si el país todavía
+  // no tiene esa página propia, cae a la versión común (raíz).
+  function localUrl(path) {
+    if (!country.localPages) {
+      return siteUrl(path);
+    }
+
+    var match = path.match(/^([^?#]*)(.*)$/);
+    var page = match[1] || "index.html";
+    var suffix = match[2];
+
+    if (country.localPages.indexOf(page) === -1) {
+      return siteUrl(path);
+    }
+
+    return siteUrl(page === "index.html" ? country.basePath : country.basePath + page) + suffix;
+  }
+
+  // URL equivalente de la página actual en otro país (o su home si no existe).
+  function countrySwitchUrl(targetCode) {
+    var target = COUNTRIES[targetCode];
+    var page = isPeruPath ? currentRelPath.replace(/^pe\/?/, "") : currentRelPath;
+
+    page = page || "index.html";
+
+    var hasLocalVersion = !target.localPages || target.localPages.indexOf(page) !== -1;
+
+    // Página común sin versión propia del país: se queda en la misma
+    // página y solo cambia el país (menú, CTA y leads).
+    if (isSharedPage && !(target.localPages && hasLocalVersion)) {
+      var samePage = new URL(currentUrl.href);
+      samePage.searchParams.set("pais", target.code);
+      return samePage.href;
+    }
+
+    if (!hasLocalVersion) {
+      page = "index.html";
+    }
+
+    return siteUrl(page === "index.html" ? target.basePath : target.basePath + page);
+  }
+
+  function showStory(slug) {
+    return !country.stories || country.stories.indexOf(slug) !== -1;
+  }
+
   function isCurrentPage(path) {
-    return currentPath === normalizePath(new URL(path, siteRootUrl).pathname);
+    return currentPath === normalizePath(new URL(localUrl(path)).pathname);
   }
 
   function dropdownItemClass(path, extraClass) {
@@ -390,16 +527,16 @@
   }
 
   var currentPath = normalizePath(currentUrl.pathname);
-  var homePath = normalizePath(new URL("index.html", siteRootUrl).pathname);
-  var rootPath = normalizePath(siteRootUrl.pathname);
+  var rootPath = normalizePath(new URL(country.basePath, siteRootUrl).pathname);
+  var homePath = normalizePath(new URL(country.basePath + "index.html", siteRootUrl).pathname);
   var isHome = currentPath === homePath || currentPath === rootPath;
   var navbarClass = isHome ? "navbar" : "navbar scrolled";
-  var logoHref = isHome ? "#hero" : siteUrl("index.html");
-  var serviciosHref = isHome ? "#servicios" : siteUrl("index.html#servicios");
+  var logoHref = isHome ? "#hero" : localUrl("index.html");
+  var serviciosHref = isHome ? "#servicios" : localUrl("index.html#servicios");
   var comoFuncionaHref = siteUrl("como-funciona.html");
-  var historiasHref = isHome ? "#historias" : siteUrl("index.html#historias");
-  var recursosHref = isHome ? "#recursos" : siteUrl("index.html#recursos");
-  var contactoHref = isHome ? "#contacto" : siteUrl("index.html#contacto");
+  var historiasHref = isHome ? "#historias" : localUrl("index.html#historias");
+  var recursosHref = isHome ? "#recursos" : localUrl("index.html#recursos");
+  var contactoHref = isHome ? "#contacto" : localUrl("index.html#contacto");
   function mobileItemClass(path, extraClass) {
     var classes = "menu-item";
 
@@ -414,6 +551,35 @@
     return classes;
   }
 
+  // Selector de país (Chile / Perú). En el navbar de escritorio es compacto
+  // (bandera actual + menú desplegable); en el menú móvil y el footer
+  // muestra ambas opciones.
+  function countrySwitch(variant) {
+    var links = Object.keys(COUNTRIES).map(function (code) {
+      var item = COUNTRIES[code];
+      var isActive = code === country.code;
+      return "<a href=\"" + (isActive ? localUrl("index.html") : countrySwitchUrl(code)) + "\""
+        + " class=\"country-switch-option" + (isActive ? " is-active" : "") + "\""
+        + " hreflang=\"" + item.hreflang + "\""
+        + " data-country=\"" + item.code + "\""
+        + (isActive ? " aria-current=\"true\"" : "") + ">"
+        + "<span class=\"metric-flag " + item.flagClass + " country-switch-flag\" aria-hidden=\"true\"></span>"
+        + "<span>" + item.label + "</span></a>";
+    }).join("");
+
+    if (variant === "navbar") {
+      return "<div class=\"country-switch country-switch--navbar\">"
+        + "<button type=\"button\" class=\"country-switch-trigger\" aria-haspopup=\"true\" aria-label=\"País: " + country.label + ". Cambiar país\" title=\"Clickie " + country.label + "\">"
+        + "<span class=\"metric-flag " + country.flagClass + " country-switch-flag\" aria-hidden=\"true\"></span>"
+        + "<svg class=\"dropdown-chevron\" width=\"10\" height=\"6\" viewBox=\"0 0 10 6\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 1L5 5L9 1\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+        + "</button>"
+        + "<div class=\"country-switch-menu\" role=\"group\" aria-label=\"Elegir país\">" + links + "</div>"
+        + "</div>";
+    }
+
+    return "<div class=\"country-switch country-switch--" + variant + "\" role=\"group\" aria-label=\"Elegir país\">" + links + "</div>";
+  }
+
   var mobileCaseLink = isHome
     ? "<a href=\"#recursos\" class=\"" + mobileItemClass(null, "hidden") + "\" onclick=\"setTimeout(()=>openLeadModal('caso-oxxo','Caso de Éxito OXXO'),300)\"><i class=\"fa-solid fa-chart-line mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Caso de Éxito OXXO</span></a>"
     : "<a href=\"" + siteUrl("recursos/casos-de-exito.html") + "\" class=\"" + mobileItemClass("recursos/casos-de-exito.html", "hidden") + "\"><i class=\"fa-solid fa-chart-line mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Caso de Éxito OXXO</span></a>";
@@ -424,25 +590,25 @@
     + "  <button class=\"mobile-servicios-toggle menu-section-title\"><span>Servicios</span><i class=\"fa-solid fa-chevron-down dropdown-chevron menu-chevron\" aria-hidden=\"true\"></i></button>"
     + "  <div class=\"mobile-servicios-sub menu-section\">"
     + "    <span class=\"mobile-subheading menu-subheading\">Por Rubro</span>"
-    + "    <a href=\"" + siteUrl("servicios/gestion-retail.html") + "\" class=\"" + mobileItemClass("servicios/gestion-retail.html", "mobile-item--featured-retail") + "\"><i class=\"fa-solid fa-store mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Retail</span></a>"
-    + "    <a href=\"" + siteUrl("servicios/eficiencia-energetica.html") + "\" class=\"" + mobileItemClass("servicios/eficiencia-energetica.html") + "\"><i class=\"fa-solid fa-industry mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Industria</span></a>"
+    + "    <a href=\"" + localUrl("servicios/gestion-retail.html") + "\" class=\"" + mobileItemClass("servicios/gestion-retail.html", "mobile-item--featured-retail") + "\"><i class=\"fa-solid fa-store mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Retail</span></a>"
+    + "    <a href=\"" + localUrl("servicios/eficiencia-energetica.html") + "\" class=\"" + mobileItemClass("servicios/eficiencia-energetica.html") + "\"><i class=\"fa-solid fa-industry mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Industria</span></a>"
     + "    <div class=\"mobile-sub-divider menu-divider\"></div>"
     + "    <span class=\"mobile-subheading menu-subheading\">Por Solución</span>"
-    + "    <a href=\"" + siteUrl("servicios/ubm.html") + "\" class=\"" + mobileItemClass("servicios/ubm.html") + "\"><i class=\"fa-solid fa-file-lines mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>UBM — Gestión de Suministros</span></a>"
-    + "    <a href=\"" + siteUrl("servicios/ems.html") + "\" class=\"" + mobileItemClass("servicios/ems.html") + "\"><i class=\"fa-solid fa-chart-column mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>EMS — Monitoreo y Optimización</span></a>"
-    + "    <a href=\"" + siteUrl("servicios/bms.html") + "\" class=\"" + mobileItemClass("servicios/bms.html") + "\"><i class=\"fa-solid fa-desktop mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>BMS — Control Inteligente</span></a>"
-    + "    <a href=\"" + siteUrl("servicios/remarcacion.html") + "\" class=\"" + mobileItemClass("servicios/remarcacion.html") + "\"><i class=\"fa-solid fa-bolt mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Remarcación y Submetering</span></a>"
+    + "    <a href=\"" + localUrl("servicios/ubm.html") + "\" class=\"" + mobileItemClass("servicios/ubm.html") + "\"><i class=\"fa-solid fa-file-lines mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>UBM — Gestión de Suministros</span></a>"
+    + "    <a href=\"" + localUrl("servicios/ems.html") + "\" class=\"" + mobileItemClass("servicios/ems.html") + "\"><i class=\"fa-solid fa-chart-column mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>EMS — Monitoreo y Optimización</span></a>"
+    + "    <a href=\"" + localUrl("servicios/bms.html") + "\" class=\"" + mobileItemClass("servicios/bms.html") + "\"><i class=\"fa-solid fa-desktop mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>BMS — Control Inteligente</span></a>"
+    + "    <a href=\"" + localUrl("servicios/remarcacion.html") + "\" class=\"" + mobileItemClass("servicios/remarcacion.html") + "\"><i class=\"fa-solid fa-bolt mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Remarcación y Submetering</span></a>"
     + "  </div>"
     + "  <a href=\"" + comoFuncionaHref + "\" class=\"" + mobileItemClass("como-funciona.html") + "\"><i class=\"fa-solid fa-arrow-right-arrow-left mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Cómo funciona</span></a>"
     + "  <button class=\"mobile-historias-toggle menu-section-title\"><span>Historias de éxito</span><i class=\"fa-solid fa-chevron-down dropdown-chevron menu-chevron\" aria-hidden=\"true\"></i></button>"
     + "  <div class=\"mobile-historias-sub menu-section\">"
-    + "    <a href=\"" + siteUrl("historias/oxxo.html") + "\" class=\"" + mobileItemClass("historias/oxxo.html") + "\"><i class=\"fa-solid fa-store mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>OXXO</span></a>"
-    + "    <a href=\"" + siteUrl("historias/starbucks.html") + "\" class=\"" + mobileItemClass("historias/starbucks.html") + "\"><i class=\"fa-solid fa-mug-hot mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Starbucks</span></a>"
-    + "    <a href=\"" + siteUrl("historias/copec.html") + "\" class=\"" + mobileItemClass("historias/copec.html") + "\"><i class=\"fa-solid fa-gas-pump mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>COPEC</span></a>"
-    + "    <a href=\"" + siteUrl("historias/lipigas.html") + "\" class=\"" + mobileItemClass("historias/lipigas.html") + "\"><i class=\"fa-solid fa-fire-flame-simple mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>LIPIGAS</span></a>"
-    + "    <a href=\"" + siteUrl("historias/tattersall.html") + "\" class=\"" + mobileItemClass("historias/tattersall.html") + "\"><i class=\"fa-solid fa-building mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Tattersall</span></a>"
-    + "    <a href=\"" + siteUrl("historias/renova.html") + "\" class=\"" + mobileItemClass("historias/renova.html", "hidden") + "\"><i class=\"fa-solid fa-leaf mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>RENOVA</span></a>"
-    + "    <a href=\"" + siteUrl("historias/preunic.html") + "\" class=\"" + mobileItemClass("historias/preunic.html") + "\"><i class=\"fa-solid fa-bag-shopping mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Preunic</span></a>"
+    + (showStory("oxxo") ? "    <a href=\"" + siteUrl("historias/oxxo.html") + "\" class=\"" + mobileItemClass("historias/oxxo.html") + "\"><i class=\"fa-solid fa-store mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>OXXO</span></a>" : "")
+    + (showStory("starbucks") ? "    <a href=\"" + siteUrl("historias/starbucks.html") + "\" class=\"" + mobileItemClass("historias/starbucks.html") + "\"><i class=\"fa-solid fa-mug-hot mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Starbucks</span></a>" : "")
+    + (showStory("copec") ? "    <a href=\"" + siteUrl("historias/copec.html") + "\" class=\"" + mobileItemClass("historias/copec.html") + "\"><i class=\"fa-solid fa-gas-pump mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>COPEC</span></a>" : "")
+    + (showStory("lipigas") ? "    <a href=\"" + siteUrl("historias/lipigas.html") + "\" class=\"" + mobileItemClass("historias/lipigas.html") + "\"><i class=\"fa-solid fa-fire-flame-simple mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>LIPIGAS</span></a>" : "")
+    + (showStory("tattersall") ? "    <a href=\"" + siteUrl("historias/tattersall.html") + "\" class=\"" + mobileItemClass("historias/tattersall.html") + "\"><i class=\"fa-solid fa-building mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Tattersall</span></a>" : "")
+    + (showStory("renova") ? "    <a href=\"" + siteUrl("historias/renova.html") + "\" class=\"" + mobileItemClass("historias/renova.html", "hidden") + "\"><i class=\"fa-solid fa-leaf mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>RENOVA</span></a>" : "")
+    + (showStory("preunic") ? "    <a href=\"" + siteUrl("historias/preunic.html") + "\" class=\"" + mobileItemClass("historias/preunic.html") + "\"><i class=\"fa-solid fa-bag-shopping mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Preunic</span></a>" : "")
     + "  </div>"
     + "  <button class=\"mobile-recursos-toggle menu-section-title\"><span>Recursos</span><i class=\"fa-solid fa-chevron-down dropdown-chevron menu-chevron\" aria-hidden=\"true\"></i></button>"
     + "  <div class=\"mobile-recursos-sub menu-section\">"
@@ -460,9 +626,10 @@
     + "    <a href=\"" + siteUrl("recursos/blog.html?categoria=prensa") + "\" class=\"" + mobileItemClass("recursos/blog.html") + "\"><span>Prensa</span></a>"
     + "    <a href=\"" + contactoHref + "\" class=\"" + mobileItemClass(null) + "\"><span>Contacto</span></a>"
     + "  </div>"
+    +      countrySwitch("mobile")
     + "  <a href=\"https://app.clickie.io/\" class=\"nav-link menu-link-secondary\" target=\"_blank\" rel=\"noopener\">Iniciar sesión</a>"
     + "  <div class=\"menu-cta\">"
-    + "    <a href=\"" + siteUrl("cotiza.html") + "\" class=\"btn btn-primary\">Cotiza aquí</a>"
+    + "    <a href=\"" + localUrl("cotiza.html") + "\" class=\"btn btn-primary\">Cotiza aquí</a>"
     + "  </div>"
     + "</div>";
 
@@ -481,11 +648,11 @@
     + "                <span class=\"mega-dropdown-section-title\">POR RUBRO</span>"
     + "                <p class=\"mega-dropdown-section-copy\">Soluciones por industria.</p>"
     + "                <div class=\"mega-dropdown-items\">"
-    + "                  <a href=\"" + siteUrl("servicios/gestion-retail.html") + "\" class=\"" + dropdownItemClass("servicios/gestion-retail.html", "mega-item--featured-retail") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/gestion-retail.html") + "\" class=\"" + dropdownItemClass("servicios/gestion-retail.html", "mega-item--featured-retail") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-store\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>Retail</strong><span>Eficiencia energética en tiendas y cadenas comerciales.</span></div>"
     + "                  </a>"
-    + "                  <a href=\"" + siteUrl("servicios/eficiencia-energetica.html") + "\" class=\"" + dropdownItemClass("servicios/eficiencia-energetica.html") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/eficiencia-energetica.html") + "\" class=\"" + dropdownItemClass("servicios/eficiencia-energetica.html") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-industry\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>Industria</strong><span>Optimización energética en plantas e instalaciones industriales.</span></div>"
     + "                  </a>"
@@ -495,19 +662,19 @@
     + "                <span class=\"mega-dropdown-section-title\">POR SOLUCIÓN</span>"
     + "                <p class=\"mega-dropdown-section-copy\">Nuestras plataformas de gestión energética.</p>"
     + "                <div class=\"mega-dropdown-items mega-dropdown-items--2col\">"
-    + "                  <a href=\"" + siteUrl("servicios/ubm.html") + "\" class=\"" + dropdownItemClass("servicios/ubm.html") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/ubm.html") + "\" class=\"" + dropdownItemClass("servicios/ubm.html") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-file-invoice\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>UBM</strong><span>Gestión de Suministros Eléctricos.</span></div>"
     + "                  </a>"
-    + "                  <a href=\"" + siteUrl("servicios/ems.html") + "\" class=\"" + dropdownItemClass("servicios/ems.html") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/ems.html") + "\" class=\"" + dropdownItemClass("servicios/ems.html") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-chart-column\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>EMS</strong><span>Monitoreo, Gestión y Optimización Energética en Tiempo Real.</span></div>"
     + "                  </a>"
-    + "                  <a href=\"" + siteUrl("servicios/bms.html") + "\" class=\"" + dropdownItemClass("servicios/bms.html") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/bms.html") + "\" class=\"" + dropdownItemClass("servicios/bms.html") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-sliders\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>BMS</strong><span>Control Inteligente.</span></div>"
     + "                  </a>"
-    + "                  <a href=\"" + siteUrl("servicios/remarcacion.html") + "\" class=\"" + dropdownItemClass("servicios/remarcacion.html") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/remarcacion.html") + "\" class=\"" + dropdownItemClass("servicios/remarcacion.html") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-bolt\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>Remarcación y Submetering</strong><span>Distribución interna justa de energía.</span></div>"
     + "                  </a>"
@@ -524,12 +691,12 @@
     + "              <div class=\"mega-dropdown-section\">"
     + "                <span class=\"mega-dropdown-section-title\">CASOS DESTACADOS</span>"
     + "                <div class=\"mega-dropdown-items mega-dropdown-items--stories-simple\">"
-    + "                  <a href=\"" + siteUrl("historias/oxxo.html") + "\" class=\"" + dropdownItemClass("historias/oxxo.html", "mega-item--story-logo") + "\" aria-label=\"OXXO\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-oxxo.png") + "\" alt=\"OXXO\" class=\"mega-item-logo mega-item-logo--oxxo\" /></div><div class=\"mega-item-content\"><strong>OXXO</strong><span>Ahorro energético en más de 230 tiendas.</span></div></a>"
-    + "                  <a href=\"" + siteUrl("historias/starbucks.html") + "\" class=\"" + dropdownItemClass("historias/starbucks.html", "mega-item--story-logo") + "\" aria-label=\"Starbucks\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-starbucks.png") + "\" alt=\"Starbucks\" class=\"mega-item-logo mega-item-logo--starbucks\" /></div><div class=\"mega-item-content\"><strong>Starbucks</strong><span>Monitoreo en tiempo real de sus locales.</span></div></a>"
-    + "                  <a href=\"" + siteUrl("historias/copec.html") + "\" class=\"" + dropdownItemClass("historias/copec.html", "mega-item--story-logo") + "\" aria-label=\"COPEC\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-copec.svg") + "\" alt=\"COPEC\" class=\"mega-item-logo mega-item-logo--copec\" /></div><div class=\"mega-item-content\"><strong>COPEC</strong><span>Monitoreo centralizado de energías renovables.</span></div></a>"
-    + "                  <a href=\"" + siteUrl("historias/lipigas.html") + "\" class=\"" + dropdownItemClass("historias/lipigas.html", "mega-item--story-logo") + "\" aria-label=\"Lipigas\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-lipigas.png") + "\" alt=\"Lipigas\" class=\"mega-item-logo mega-item-logo--lipigas\" /></div><div class=\"mega-item-content\"><strong>Lipigas</strong><span>Eficiencia energética en sus plantas productivas.</span></div></a>"
-    + "                  <a href=\"" + siteUrl("historias/tattersall.html") + "\" class=\"" + dropdownItemClass("historias/tattersall.html", "mega-item--story-logo") + "\" aria-label=\"Tattersall\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-tattersall.png") + "\" alt=\"Tattersall\" class=\"mega-item-logo mega-item-logo--tattersall\" /></div><div class=\"mega-item-content\"><strong>Tattersall</strong><span>Gestión energética de 45 puntos críticos.</span></div></a>"
-    + "                  <a href=\"" + siteUrl("historias/preunic.html") + "\" class=\"" + dropdownItemClass("historias/preunic.html", "mega-item--story-logo") + "\" aria-label=\"Preunic\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-preunic.png") + "\" alt=\"Preunic\" class=\"mega-item-logo mega-item-logo--preunic\" /></div><div class=\"mega-item-content\"><strong>Preunic</strong><span>Control automatizado de energía en tiendas.</span></div></a>"
+    + (showStory("oxxo") ? "                  <a href=\"" + siteUrl("historias/oxxo.html") + "\" class=\"" + dropdownItemClass("historias/oxxo.html", "mega-item--story-logo") + "\" aria-label=\"OXXO\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-oxxo.png") + "\" alt=\"OXXO\" class=\"mega-item-logo mega-item-logo--oxxo\" /></div><div class=\"mega-item-content\"><strong>OXXO</strong><span>Ahorro energético en más de 230 tiendas.</span></div></a>" : "")
+    + (showStory("starbucks") ? "                  <a href=\"" + siteUrl("historias/starbucks.html") + "\" class=\"" + dropdownItemClass("historias/starbucks.html", "mega-item--story-logo") + "\" aria-label=\"Starbucks\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-starbucks.png") + "\" alt=\"Starbucks\" class=\"mega-item-logo mega-item-logo--starbucks\" /></div><div class=\"mega-item-content\"><strong>Starbucks</strong><span>Monitoreo en tiempo real de sus locales.</span></div></a>" : "")
+    + (showStory("copec") ? "                  <a href=\"" + siteUrl("historias/copec.html") + "\" class=\"" + dropdownItemClass("historias/copec.html", "mega-item--story-logo") + "\" aria-label=\"COPEC\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-copec.svg") + "\" alt=\"COPEC\" class=\"mega-item-logo mega-item-logo--copec\" /></div><div class=\"mega-item-content\"><strong>COPEC</strong><span>Monitoreo centralizado de energías renovables.</span></div></a>" : "")
+    + (showStory("lipigas") ? "                  <a href=\"" + siteUrl("historias/lipigas.html") + "\" class=\"" + dropdownItemClass("historias/lipigas.html", "mega-item--story-logo") + "\" aria-label=\"Lipigas\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-lipigas.png") + "\" alt=\"Lipigas\" class=\"mega-item-logo mega-item-logo--lipigas\" /></div><div class=\"mega-item-content\"><strong>Lipigas</strong><span>Eficiencia energética en sus plantas productivas.</span></div></a>" : "")
+    + (showStory("tattersall") ? "                  <a href=\"" + siteUrl("historias/tattersall.html") + "\" class=\"" + dropdownItemClass("historias/tattersall.html", "mega-item--story-logo") + "\" aria-label=\"Tattersall\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-tattersall.png") + "\" alt=\"Tattersall\" class=\"mega-item-logo mega-item-logo--tattersall\" /></div><div class=\"mega-item-content\"><strong>Tattersall</strong><span>Gestión energética de 45 puntos críticos.</span></div></a>" : "")
+    + (showStory("preunic") ? "                  <a href=\"" + siteUrl("historias/preunic.html") + "\" class=\"" + dropdownItemClass("historias/preunic.html", "mega-item--story-logo") + "\" aria-label=\"Preunic\"><div class=\"mega-item-logo-wrap\"><img src=\"" + siteUrl("assets/logos/clickie-preunic.png") + "\" alt=\"Preunic\" class=\"mega-item-logo mega-item-logo--preunic\" /></div><div class=\"mega-item-content\"><strong>Preunic</strong><span>Control automatizado de energía en tiendas.</span></div></a>" : "")
     + "                </div>"
     + "              </div>"
     + "            </div>"
@@ -587,8 +754,9 @@
     + "        </div>"
     + "      </div>"
     + "      <div class=\"navbar-actions\">"
+    +          countrySwitch("navbar")
     + "        <a href=\"https://app.clickie.io/\" class=\"btn btn-outline btn-sm\" target=\"_blank\" rel=\"noopener\">Iniciar sesión</a>"
-    + "        <a href=\"" + siteUrl("cotiza.html") + "\" class=\"btn btn-primary btn-sm\">Cotiza aquí</a>"
+    + "        <a href=\"" + localUrl("cotiza.html") + "\" class=\"btn btn-primary btn-sm\">Cotiza aquí</a>"
     + "      </div>"
     + "      <button class=\"hamburger\" id=\"hamburger\" aria-label=\"Abrir menú móvil\">"
     + "        <span></span><span></span><span></span>"
@@ -604,7 +772,7 @@
     + "      <div class=\"footer-brand\">"
     + "        <a href=\"" + logoHref + "\" class=\"navbar-logo navbar-logo--light\"><img src=\"" + siteUrl("assets/logo-clickie-web.png") + "\" alt=\"Clickie\" class=\"navbar-logo-full\" />"
     + "        </a>"
-    + "        <p>Ayudamos a empresas en Chile y Latinoamérica a optimizar su consumo energético, logrando ahorros reales y operaciones más sostenibles.</p>"
+    + "        <p>" + country.footerCopy + "</p>"
     + "        <div class=\"social-links\">"
     + "          <a href=\"https://www.linkedin.com/company/onclickie\" class=\"social-link\" target=\"_blank\" rel=\"noopener\" aria-label=\"LinkedIn\"><i class=\"fa-solid fa-briefcase\" aria-hidden=\"true\"></i></a>"
     + "          <a href=\"https://www.youtube.com/@clickie4338\" class=\"social-link\" target=\"_blank\" rel=\"noopener\" aria-label=\"YouTube\"><i class=\"fa-solid fa-play\" aria-hidden=\"true\"></i></a>"
@@ -614,24 +782,24 @@
     + "      <div class=\"footer-col\">"
     + "        <h4>Servicios</h4>"
     + "        <div class=\"footer-links\">"
-    + "          <a href=\"" + siteUrl("servicios/gestion-retail.html") + "\" class=\"footer-link\">Retail</a>"
-    + "          <a href=\"" + siteUrl("servicios/eficiencia-energetica.html") + "\" class=\"footer-link\">Industria</a>"
-    + "          <a href=\"" + siteUrl("servicios/ubm.html") + "\" class=\"footer-link\">UBM</a>"
-    + "          <a href=\"" + siteUrl("servicios/ems.html") + "\" class=\"footer-link\">EMS</a>"
-    + "          <a href=\"" + siteUrl("servicios/bms.html") + "\" class=\"footer-link\">BMS</a>"
-    + "          <a href=\"" + siteUrl("servicios/remarcacion.html") + "\" class=\"footer-link\">Remarcación y Submetering</a>"
+    + "          <a href=\"" + localUrl("servicios/gestion-retail.html") + "\" class=\"footer-link\">Retail</a>"
+    + "          <a href=\"" + localUrl("servicios/eficiencia-energetica.html") + "\" class=\"footer-link\">Industria</a>"
+    + "          <a href=\"" + localUrl("servicios/ubm.html") + "\" class=\"footer-link\">UBM</a>"
+    + "          <a href=\"" + localUrl("servicios/ems.html") + "\" class=\"footer-link\">EMS</a>"
+    + "          <a href=\"" + localUrl("servicios/bms.html") + "\" class=\"footer-link\">BMS</a>"
+    + "          <a href=\"" + localUrl("servicios/remarcacion.html") + "\" class=\"footer-link\">Remarcación y Submetering</a>"
     + "        </div>"
     + "      </div>"
     + "      <div class=\"footer-col\">"
     + "        <h4>Historias de éxito</h4>"
     + "        <div class=\"footer-links\">"
-    + "          <a href=\"" + siteUrl("historias/oxxo.html") + "\" class=\"footer-link\">OXXO — Tiendas inteligentes</a>"
-    + "          <a href=\"" + siteUrl("historias/copec.html") + "\" class=\"footer-link\">COPEC — Estaciones de servicio</a>"
-    + "          <a href=\"" + siteUrl("historias/lipigas.html") + "\" class=\"footer-link\">LIPIGAS — Industria gasífera</a>"
-    + "          <a href=\"" + siteUrl("historias/la-araucana.html") + "\" class=\"footer-link\">La Araucana — Gestión sostenible</a>"
-    + "          <a href=\"" + siteUrl("historias/preunic.html") + "\" class=\"footer-link\">Preunic — Retail multisucursal</a>"
-    + "          <a href=\"" + siteUrl("historias/tattersall.html") + "\" class=\"footer-link\">Tattersall — Eficiencia operativa</a>"
-    + "          <a href=\"" + siteUrl("historias/starbucks.html") + "\" class=\"footer-link\">Starbucks — Consumo en tiendas</a>"
+    + (showStory("oxxo") ? "          <a href=\"" + siteUrl("historias/oxxo.html") + "\" class=\"footer-link\">OXXO — Tiendas inteligentes</a>" : "")
+    + (showStory("copec") ? "          <a href=\"" + siteUrl("historias/copec.html") + "\" class=\"footer-link\">COPEC — Estaciones de servicio</a>" : "")
+    + (showStory("lipigas") ? "          <a href=\"" + siteUrl("historias/lipigas.html") + "\" class=\"footer-link\">LIPIGAS — Industria gasífera</a>" : "")
+    + (showStory("la-araucana") ? "          <a href=\"" + siteUrl("historias/la-araucana.html") + "\" class=\"footer-link\">La Araucana — Gestión sostenible</a>" : "")
+    + (showStory("preunic") ? "          <a href=\"" + siteUrl("historias/preunic.html") + "\" class=\"footer-link\">Preunic — Retail multisucursal</a>" : "")
+    + (showStory("tattersall") ? "          <a href=\"" + siteUrl("historias/tattersall.html") + "\" class=\"footer-link\">Tattersall — Eficiencia operativa</a>" : "")
+    + (showStory("starbucks") ? "          <a href=\"" + siteUrl("historias/starbucks.html") + "\" class=\"footer-link\">Starbucks — Consumo en tiendas</a>" : "")
     + "        </div>"
     + "      </div>"
     + "      <div class=\"footer-col\">"
@@ -646,6 +814,7 @@
     + "    </div>"
     + "    <div class=\"footer-bottom\">"
     + "      <span class=\"footer-copy\">© 2017–2026 Desarrollos y Proyectos Clickie SpA. Todos los derechos reservados.</span>"
+    +        countrySwitch("footer")
     + "      <div class=\"footer-legal\">"
     + "        <a href=\"https://es.clickie.io/tos\" target=\"_blank\" rel=\"noopener\">Términos y condiciones</a>"
     + "        <a href=\"https://es.clickie.io/privacy\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a>"
@@ -668,4 +837,113 @@
   mountLayout("mobile-menu", mobileMenu);
   mountLayout("navbar", navbar);
   mountLayout("footer", footer);
+  suggestPeruSite();
+
+  // Elegir país en el selector cuenta como decisión: el aviso no vuelve.
+  document.addEventListener("click", function (event) {
+    var option = event.target.closest && event.target.closest(".country-switch-option[data-country]");
+    if (!option) {
+      return;
+    }
+    try {
+      window.localStorage.setItem("clickie_country_choice", option.getAttribute("data-country"));
+    } catch (error) {
+      // Sin almacenamiento disponible.
+    }
+  });
+
+  // ─── Aviso "¿Estás en Perú?" ──────────────────────────────────────
+  // GitHub Pages no sabe desde qué país llega la visita, así que se usa la
+  // zona horaria del navegador. No redirige: solo sugiere, y recuerda la
+  // elección para no volver a mostrarse.
+  // Para probarlo desde Chile: agregar ?probar_aviso_pe=1 a la URL.
+  function suggestPeruSite() {
+    var CHOICE_KEY = "clickie_country_choice";
+    var forceTest = currentUrl.searchParams.get("probar_aviso_pe") === "1";
+    var timeZone = "";
+
+    try {
+      timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch (error) {
+      timeZone = "";
+    }
+
+    var looksLikePeru = timeZone === "America/Lima";
+    var alreadyChose = false;
+
+    try {
+      alreadyChose = !!window.localStorage.getItem(CHOICE_KEY);
+    } catch (error) {
+      alreadyChose = false;
+    }
+
+    if (country.code !== "cl" || (!forceTest && (!looksLikePeru || alreadyChose))) {
+      return;
+    }
+
+    function remember(choice) {
+      try {
+        window.localStorage.setItem(CHOICE_KEY, choice);
+      } catch (error) {
+        // Sin almacenamiento: el aviso puede volver a aparecer.
+      }
+    }
+
+    function track(action) {
+      if (window.clickieAnalytics) {
+        window.clickieAnalytics.trackEvent("country_suggestion", window.clickieAnalytics.getPageContext({
+          suggestion_action: action,
+          suggested_country: "pe"
+        }));
+      }
+    }
+
+    var peru = COUNTRIES.pe;
+    var notice = document.createElement("div");
+    notice.className = "country-suggest";
+    notice.setAttribute("role", "region");
+    notice.setAttribute("aria-label", "Sugerencia de país");
+    notice.innerHTML = ""
+      + "<span class=\"metric-flag " + peru.flagClass + " country-switch-flag\" aria-hidden=\"true\"></span>"
+      + "<p class=\"country-suggest-text\">¿Estás en Perú? Tenemos una versión para ti.</p>"
+      + "<a class=\"btn btn-primary btn-sm country-suggest-go\" href=\"" + countrySwitchUrl("pe") + "\" hreflang=\"" + peru.hreflang + "\">Ver Clickie Perú</a>"
+      + "<button type=\"button\" class=\"country-suggest-stay\">Seguir en Chile</button>"
+      + "<button type=\"button\" class=\"country-suggest-close\" aria-label=\"Cerrar aviso\"><i class=\"fa-solid fa-xmark\" aria-hidden=\"true\"></i></button>";
+
+    function dismiss(choice) {
+      remember(choice);
+      track(choice === "pe" ? "accept" : "dismiss");
+      notice.classList.remove("is-visible");
+      window.setTimeout(function () {
+        notice.remove();
+      }, 300);
+    }
+
+    notice.querySelector(".country-suggest-go").addEventListener("click", function () {
+      remember("pe");
+      track("accept");
+    });
+    notice.querySelector(".country-suggest-stay").addEventListener("click", function () {
+      dismiss("cl");
+    });
+    notice.querySelector(".country-suggest-close").addEventListener("click", function () {
+      dismiss("cl");
+    });
+
+    function placeBelowNavbar() {
+      var navbar = document.querySelector(".navbar");
+      var bottom = navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
+      notice.style.setProperty("--country-suggest-top", Math.round(bottom + 12) + "px");
+    }
+
+    document.body.appendChild(notice);
+    placeBelowNavbar();
+    window.addEventListener("scroll", placeBelowNavbar, { passive: true });
+    window.addEventListener("resize", placeBelowNavbar);
+    window.setTimeout(function () {
+      placeBelowNavbar();
+      notice.classList.add("is-visible");
+      track("shown");
+    }, 600);
+  }
 })();

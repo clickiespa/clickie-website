@@ -126,6 +126,7 @@ function doPost(e) {
     var cargo = String(p.cargo || '').trim();
     var docId = String(p.docId || '').trim();
     var pagina = String(p.pagina || '').trim();
+    var pais = String(p.pais || 'Chile').trim();
 
     if (!nombre || !isValidEmail(email)) {
       return jsonResponse({ ok: false, error: 'Datos inválidos' });
@@ -140,9 +141,9 @@ function doPost(e) {
 
     saveLead([
       new Date(), nombre, apellido, email, textoSeguro(telefono), empresa, cargo, doc.name, pagina
-    ].concat(getAttributionValues(p)));
+    ].concat(getAttributionValues(p)).concat([pais]));
     sendDocumentEmail(nombre, email, doc);
-    notifyTeam(nombre + ' ' + apellido, email, telefono, empresa, cargo, doc, pagina);
+    notifyTeam(nombre + ' ' + apellido, email, telefono, empresa, cargo, doc, pagina, pais);
 
     return jsonResponse({ ok: true });
   } catch (err) {
@@ -160,7 +161,7 @@ var ATTRIBUTION_HEADERS = [
 
 var CONTACT_HEADERS = [
   'Fecha', 'Nombre', 'Apellido', 'Email', 'Teléfono', 'Empresa', 'Industria', 'Mensaje', 'Origen', 'Página'
-].concat(ATTRIBUTION_HEADERS).concat(['Cargo', 'Sedes o locales']);
+].concat(ATTRIBUTION_HEADERS).concat(['Cargo', 'Sedes o locales', 'País']);
 
 function handleContacto(p) {
   var nombre = String(p.nombre || '').trim();
@@ -174,6 +175,7 @@ function handleContacto(p) {
   var mensaje = String(p.mensaje || '').trim();
   var origen = String(p.origen || 'contacto').trim();
   var pagina = String(p.pagina || '').trim();
+  var pais = String(p.pais || 'Chile').trim();
 
   if (!nombre || !isValidEmail(email)) {
     return jsonResponse({ ok: false, error: 'Datos inválidos' });
@@ -187,15 +189,15 @@ function handleContacto(p) {
   }
   sheet.appendRow([
     new Date(), nombre, apellido, email, textoSeguro(telefono), empresa, industria, mensaje, origen, pagina
-  ].concat(getAttributionValues(p)).concat([cargo, sedes]));
+  ].concat(getAttributionValues(p)).concat([cargo, sedes, pais]));
 
   // Aviso al equipo comercial
   avisarEquipo(
-    '[Web] Contacto: ' + (empresa || nombre + ' ' + apellido) + (sedes ? ' · ' + sedes + ' sedes' : ''),
+    '[Web] Contacto' + (pais !== 'Chile' ? ' (' + pais + ')' : '') + ': ' + (empresa || nombre + ' ' + apellido) + (sedes ? ' · ' + sedes + ' sedes' : ''),
     'Nombre: ' + nombre + ' ' + apellido + '\nEmail: ' + email +
     '\nTeléfono: ' + (telefono || '—') + '\nEmpresa: ' + (empresa || '—') +
     '\nCargo: ' + (cargo || '—') + '\nSedes o locales: ' + (sedes || '—') +
-    '\nIndustria: ' + (industria || '—') + '\nFormulario: ' + origen +
+    '\nIndustria: ' + (industria || '—') + '\nPaís: ' + pais + '\nFormulario: ' + origen +
     '\nPágina: ' + (pagina || '—') +
     '\n\nMensaje:\n' + (mensaje || '—') +
     '\n\nPara responderle, usa "Responder": el correo va directo a ' + email + '.' +
@@ -243,7 +245,7 @@ function buildContactoHtml(primerNombre) {
 
 var LEAD_HEADERS = [
   'Fecha', 'Nombre', 'Apellido', 'Email', 'Teléfono', 'Empresa', 'Cargo', 'Documento', 'Página origen'
-].concat(ATTRIBUTION_HEADERS);
+].concat(ATTRIBUTION_HEADERS).concat(['País']);
 
 function getAttributionValues(p) {
   return [
@@ -279,12 +281,12 @@ function sendDocumentEmail(nombre, email, doc) {
   });
 }
 
-function notifyTeam(nombre, email, telefono, empresa, cargo, doc, pagina) {
+function notifyTeam(nombre, email, telefono, empresa, cargo, doc, pagina, pais) {
   avisarEquipo(
-    '[Web] Descarga: ' + (empresa || nombre) + ' · ' + doc.name,
+    '[Web] Descarga' + (pais && pais !== 'Chile' ? ' (' + pais + ')' : '') + ': ' + (empresa || nombre) + ' · ' + doc.name,
     'Nombre: ' + nombre + '\nEmail: ' + email + '\nTeléfono: ' + (telefono || '—') +
     '\nEmpresa: ' + (empresa || '—') + '\nCargo: ' + (cargo || '—') +
-    '\nDocumento: ' + doc.name + '\nPágina: ' + (pagina || '—') +
+    '\nDocumento: ' + doc.name + '\nPágina: ' + (pagina || '—') + '\nPaís: ' + (pais || 'Chile') +
     '\n\nPara responderle, usa "Responder": el correo va directo a ' + email + '.' +
     '\nLeads: https://docs.google.com/spreadsheets/d/' + CONFIG.SHEET_ID,
     email
