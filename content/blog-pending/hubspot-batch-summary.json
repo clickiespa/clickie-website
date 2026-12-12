@@ -47,7 +47,7 @@
     "description": "Optimiza el uso de energía en tu planta industrial con gemelos digitales y tableros inteligentes. Descubre cómo Clickie mejora la eficiencia operativa y reduce la huella de carbono.",
     "publishedAt": "2025-07-29",
     "categoryKey": "sostenibilidad",
-    "coverImage": "assets/blog/asi-monitoreamos-la-energia-en-la-industria-que-son-los-gemelos-digitales-cover.png",
+    "coverImage": "assets/blog/asi-monitoreamos-la-energia-en-la-industria-que-son-los-gemelos-digitales-cover.jpg",
     "coverAlt": "Así monitoreamos la energía en la industria: ¿Qué son los gemelos digitales?",
     "sourceFile": "content/blog-pending/asi-monitoreamos-la-energia-en-la-industria-que-son-los-gemelos-digitales.source",
     "tags": [
@@ -126,7 +126,7 @@
     "description": "Clickie participa en la Feria del Medio Ambiente de Vulco, mostrando cómo su tecnología mejora la eficiencia y sostenibilidad en la gestión energética.",
     "publishedAt": "2025-06-26",
     "categoryKey": "prensa",
-    "coverImage": "assets/blog/clickie-en-la-feria-del-medio-ambiente-de-vulco-tecnologia-sostenibilidad-y-trabajo-conjunto-cover.png",
+    "coverImage": "assets/blog/clickie-en-la-feria-del-medio-ambiente-de-vulco-tecnologia-sostenibilidad-y-trabajo-conjunto-cover.jpg",
     "coverAlt": "Clickie en la Feria del Medio Ambiente de Vulco: tecnología, sostenibilidad y trabajo conjunto",
     "sourceFile": "content/blog-pending/clickie-en-la-feria-del-medio-ambiente-de-vulco-tecnologia-sostenibilidad-y-trabajo-conjunto.source",
     "tags": [
@@ -170,7 +170,7 @@
     "description": "El consumo nocturno en retail puede revelar desvíos operativos, cargas residuales y oportunidades de ahorro. Cómo construir una línea base nocturna por formato y gestionar mejor la red.",
     "publishedAt": "2026-06-10",
     "categoryKey": "industria",
-    "coverImage": "assets/blog/consumo-nocturno-retail-multisucursal-cover.png",
+    "coverImage": "assets/blog/consumo-nocturno-retail-multisucursal-cover.jpg",
     "coverAlt": "Consumo nocturno en retail multisucursal: el costo que sigue corriendo cuando el local ya cerró",
     "sourceFile": "content/blog-pending/consumo-nocturno-retail-multisucursal.source",
     "tags": [
@@ -250,7 +250,7 @@
     "description": "Descubre cómo las tarifas eléctricas afectan tus costos operativos y aprende a optimizar tu consumo para reducir gastos en tu negocio.",
     "publishedAt": "2026-04-23",
     "categoryKey": "industria",
-    "coverImage": "assets/blog/como-las-tarifas-electricas-impactan-tu-operacion-diaria-y-que-hacer-para-pagar-menos-cover.png",
+    "coverImage": "assets/blog/como-las-tarifas-electricas-impactan-tu-operacion-diaria-y-que-hacer-para-pagar-menos-cover.jpg",
     "coverAlt": "Cómo las tarifas eléctricas impactan tu operación diaria (y qué hacer para pagar menos)",
     "sourceFile": "content/blog-pending/como-las-tarifas-electricas-impactan-tu-operacion-diaria-y-que-hacer-para-pagar-menos.source",
     "tags": [
@@ -359,7 +359,7 @@
     "description": "Optimiza el consumo energético de tu edificio con submetering. Descubre cómo la medición individual puede transformar datos en eficiencia y transparencia.",
     "publishedAt": "2026-04-07",
     "categoryKey": "industria",
-    "coverImage": "assets/blog/el-problema-no-es-el-consumo-energetico-en-retail-es-la-falta-de-decisiones-cover.png",
+    "coverImage": "assets/blog/el-problema-no-es-el-consumo-energetico-en-retail-es-la-falta-de-decisiones-cover.jpg",
     "coverAlt": "El problema no es el consumo energético en retail. Es la falta de decisiones",
     "sourceFile": "content/blog-pending/el-problema-no-es-el-consumo-energetico-en-retail-es-la-falta-de-decisiones.source",
     "tags": [
@@ -407,7 +407,7 @@
     "description": "Descubre cómo el análisis energético puede anticipar fallos en equipos críticos, mejorando la eficiencia y reduciendo costos operativos antes de que ocurra una interrupción.",
     "publishedAt": "2026-07-06",
     "categoryKey": "industria",
-    "coverImage": "assets/blog/equipos-que-funcionan-pero-ya-estan-fallando-lo-que-la-curva-de-energia-detecta-antes-del-service-cover.png",
+    "coverImage": "assets/blog/equipos-que-funcionan-pero-ya-estan-fallando-lo-que-la-curva-de-energia-detecta-antes-del-service-cover.jpg",
     "coverAlt": "Equipos que \"funcionan\" pero ya están fallando: lo que la curva de energía detecta antes del service.",
     "sourceFile": "content/blog-pending/equipos-que-funcionan-pero-ya-estan-fallando-lo-que-la-curva-de-energia-detecta-antes-del-service.source",
     "tags": [
@@ -476,7 +476,7 @@
     "description": "Descubrí cómo transformar el gesto simbólico de La Hora del Planeta en hábitos diarios de eficiencia energética en tu empresa con medidas prácticas y sostenibles.",
     "publishedAt": "2025-03-28",
     "categoryKey": "sostenibilidad",
-    "coverImage": "assets/blog/la-hora-del-planeta-mas-que-apagar-las-luces-cover.png",
+    "coverImage": "assets/blog/la-hora-del-planeta-mas-que-apagar-las-luces-cover.jpg",
     "coverAlt": "🌍 La Hora del Planeta: Más que apagar las luces 💡",
     "sourceFile": "content/blog-pending/la-hora-del-planeta-mas-que-apagar-las-luces.source",
     "tags": [
@@ -622,7 +622,7 @@
     "description": "Optimiza el consumo energético de tu edificio con submetering. Descubre cómo la medición individual puede transformar datos en eficiencia y transparencia.",
     "publishedAt": "2026-04-16",
     "categoryKey": "industria",
-    "coverImage": "assets/blog/optimiza-tu-operacion-diaria-cada-decision-energetica-cuenta-cover.png",
+    "coverImage": "assets/blog/optimiza-tu-operacion-diaria-cada-decision-energetica-cuenta-cover.jpg",
     "coverAlt": "Optimiza tu operación diaria: cada decisión energética cuenta",
     "sourceFile": "content/blog-pending/optimiza-tu-operacion-diaria-cada-decision-energetica-cuenta.source",
     "tags": [
@@ -664,7 +664,7 @@
     "description": "Análisis trimestral de gestión energética: mide tu consumo, reduce costos y mejora la eficiencia de tu empresa con estrategias efectivas y herramientas como Clickie.",
     "publishedAt": "2025-03-31",
     "categoryKey": "eficiencia",
-    "coverImage": "assets/blog/primer-trimestre-del-ano-como-medir-y-mejorar-tu-gestion-energetica-cover.png",
+    "coverImage": "assets/blog/primer-trimestre-del-ano-como-medir-y-mejorar-tu-gestion-energetica-cover.jpg",
     "coverAlt": "📢 Primer trimestre del año: ¿Cómo medir y mejorar tu gestión energética?",
     "sourceFile": "content/blog-pending/primer-trimestre-del-ano-como-medir-y-mejorar-tu-gestion-energetica.source",
     "tags": [
@@ -683,7 +683,7 @@
     "description": "Descubre cómo la gestión ineficiente de la energía en centros comerciales impacta negativamente en tu empresa y aprende a auditar tus costos eléctricos.",
     "publishedAt": "2026-06-23",
     "categoryKey": "eficiencia",
-    "coverImage": "assets/blog/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall-cover.png",
+    "coverImage": "assets/blog/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall-cover.jpg",
     "coverAlt": "Prorrateos con baja visibilidad: cómo identificar desvíos energéticos en locales dentro de centros comerciales",
     "sourceFile": "content/blog-pending/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall.source",
     "tags": [
@@ -836,7 +836,7 @@
     "description": "Una tarifa eléctrica para empresas puede quedar desfasada cuando cambia la operación, la demanda máxima o el perfil de carga. Cómo detectar si el contrato sigue siendo conveniente.",
     "publishedAt": "2026-06-16",
     "categoryKey": "industria",
-    "coverImage": "assets/blog/tarifa-electrica-operacion-real-cover.png",
+    "coverImage": "assets/blog/tarifa-electrica-operacion-real-cover.jpg",
     "coverAlt": "Cómo saber si tu tarifa eléctrica dejó de calzar con tu operación",
     "sourceFile": "content/blog-pending/tarifa-electrica-operacion-real.source",
     "tags": [
@@ -876,7 +876,7 @@
     "description": "Reduce tus costos energéticos utilizando datos precisos y análisis predictivos para optimizar el consumo de tus equipos y contribuir al cuidado del medio ambiente.",
     "publishedAt": "2025-09-08",
     "categoryKey": "sostenibilidad",
-    "coverImage": "assets/blog/transformar-datos-en-ahorros-asi-reduces-tus-costos-energeticos-cover.png",
+    "coverImage": "assets/blog/transformar-datos-en-ahorros-asi-reduces-tus-costos-energeticos-cover.jpg",
     "coverAlt": "¿Transformar Datos en Ahorros? Así reduces tus costos energéticos.",
     "sourceFile": "content/blog-pending/transformar-datos-en-ahorros-asi-reduces-tus-costos-energeticos.source",
     "tags": [
@@ -898,7 +898,7 @@
     "description": "El EMS evoluciona de ser una herramienta de visualización a un sistema operativo que automatiza decisiones y se integra a la sostenibilidad. Conoce las claves para elegirlo.",
     "publishedAt": "2026-05-18",
     "categoryKey": "sostenibilidad",
-    "coverImage": "assets/blog/verdantix-smart-innovators-2025-que-cambio-en-el-ems-moderno-cover.png",
+    "coverImage": "assets/blog/verdantix-smart-innovators-2025-que-cambio-en-el-ems-moderno-cover.jpg",
     "coverAlt": "El EMS dejó de ser un dashboard.",
     "sourceFile": "content/blog-pending/verdantix-smart-innovators-2025-que-cambio-en-el-ems-moderno.source",
     "tags": [

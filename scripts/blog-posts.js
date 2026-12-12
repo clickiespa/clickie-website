@@ -57,7 +57,7 @@ module.exports = {
       description: "Clickie ganó el Premio Nacional de Innovación Avonni 2026 en Soluciones y Servicios Digitales Entel, por transformar datos energéticos en decisiones concretas.",
       categoryKey: "prensa",
       publishedAt: "2026-11-05",
-      coverImage: "assets/blog/clickie-gana-premio-avonni-2026.png",
+      coverImage: "assets/blog/clickie-gana-premio-avonni-2026.jpg",
       coverAlt: "Equipo de Clickie recibe el Premio Nacional de Innovación Avonni 2026 en la categoría Soluciones y Servicios Digitales Entel"
     },
     {
@@ -68,7 +68,7 @@ module.exports = {
       description: "Chile entra en una nueva etapa energética: datos, conectividad y control del consumo ayudarán a las empresas a anticipar cambios y gestionar mejor su energía.",
       categoryKey: "sostenibilidad",
       publishedAt: "2026-10-19",
-      coverImage: "assets/blog/energy-cloud-4-0-cover.png",
+      coverImage: "assets/blog/energy-cloud-4-0-cover.jpg",
       coverAlt: "Instalación artística que representa una red energética conectada entre distintos tipos de edificios e industrias"
     },
     {
@@ -101,7 +101,7 @@ module.exports = {
       description: "La mayor parte de los sobrecostos HVAC no nace en una falla del equipo, sino en la pérdida de gobernanza sobre horarios, setpoints y desvíos operativos.",
       categoryKey: "multisucursal",
       publishedAt: "2026-08-06",
-      coverImage: "assets/blog/tu-sistema-hvac-no-esta-roto-cover.png",
+      coverImage: "assets/blog/tu-sistema-hvac-no-esta-roto-cover.jpg",
       coverAlt: "Bloques azules desalineados que representan la deriva y la pérdida de control en un sistema HVAC"
     },
     {
@@ -178,7 +178,7 @@ module.exports = {
       description: "La curva de energía puede anticipar fallas antes del service. Aprende a detectar desvíos tempranos y a intervenir antes de una avería mayor.",
       categoryKey: "industria",
       publishedAt: "2026-07-06",
-      coverImage: "assets/blog/equipos-que-funcionan-pero-ya-estan-fallando-lo-que-la-curva-de-energia-detecta-antes-del-service-cover.png",
+      coverImage: "assets/blog/equipos-que-funcionan-pero-ya-estan-fallando-lo-que-la-curva-de-energia-detecta-antes-del-service-cover.jpg",
       coverAlt: "Equipos que funcionan, pero ya están fallando: lo que la curva de energía detecta antes del service"
     },
     {
@@ -189,7 +189,7 @@ module.exports = {
       description: "Operar dentro de un mall puede ocultar sobrecostos eléctricos. Aprende a detectar desvíos y a auditar prorrateos con mejor criterio energético.",
       categoryKey: "multisucursal",
       publishedAt: "2026-06-23",
-      coverImage: "assets/blog/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall-cover.png",
+      coverImage: "assets/blog/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall-cover.jpg",
       coverAlt: "Prorrateos con baja visibilidad: cómo identificar desvíos energéticos en locales dentro de centros comerciales"
     },
     {
@@ -200,7 +200,7 @@ module.exports = {
       description: "Tu tarifa eléctrica puede dejar de ser conveniente sin que nadie lo note. Revisa cómo detectar cuando el contrato ya no calza con tu operación.",
       categoryKey: "eficiencia",
       publishedAt: "2026-06-16",
-      coverImage: "assets/blog/tarifa-electrica-operacion-real-cover.png",
+      coverImage: "assets/blog/tarifa-electrica-operacion-real-cover.jpg",
       coverAlt: "Cómo saber si tu tarifa eléctrica dejó de calzar con tu operación"
     },
     {
@@ -211,7 +211,7 @@ module.exports = {
       description: "El consumo nocturno puede esconder una fuga estructural en cadenas multisucursal. Aprende a leer la noche como una línea base de control.",
       categoryKey: "multisucursal",
       publishedAt: "2026-06-10",
-      coverImage: "assets/blog/consumo-nocturno-retail-multisucursal-cover.png",
+      coverImage: "assets/blog/consumo-nocturno-retail-multisucursal-cover.jpg",
       coverAlt: "Consumo nocturno en retail multisucursal: el costo que sigue corriendo cuando el local ya cerró"
     },
     {
@@ -233,7 +233,7 @@ module.exports = {
       description: "El EMS moderno dejó de ser un dashboard. Revisa qué cambió en 2025 según Verdantix y cómo evaluar plataformas con criterio operativo.",
       categoryKey: "eficiencia",
       publishedAt: "2026-05-18",
-      coverImage: "assets/blog/verdantix-smart-innovators-2025-que-cambio-en-el-ems-moderno-cover.png",
+      coverImage: "assets/blog/verdantix-smart-innovators-2025-que-cambio-en-el-ems-moderno-cover.jpg",
       coverAlt: "Verdantix Smart Innovators 2025: qué cambió en el EMS moderno"
     },
     {
@@ -256,7 +256,7 @@ module.exports = {
       categoryKey: "multisucursal",
       publishedAt: "2026-04-24",
       readingTime: 4,
-      coverImage: "assets/blog/alza-tarifaria-julio-2026-retailers-multisucursal-cover.png",
+      coverImage: "assets/blog/alza-tarifaria-julio-2026-retailers-multisucursal-cover.jpg",
       coverAlt: "Cómo prepararte para el alza tarifaria de julio de 2026: impacto del 10% en retailers multisucursal"
     },
     {
@@ -267,7 +267,7 @@ module.exports = {
       description: "Las tarifas eléctricas afectan el costo operativo más de lo visible. Revisa cómo leer su impacto y qué ajustes ayudan a pagar menos.",
       categoryKey: "multisucursal",
       publishedAt: "2026-04-23",
-      coverImage: "assets/blog/como-las-tarifas-electricas-impactan-tu-operacion-diaria-y-que-hacer-para-pagar-menos-cover.png",
+      coverImage: "assets/blog/como-las-tarifas-electricas-impactan-tu-operacion-diaria-y-que-hacer-para-pagar-menos-cover.jpg",
       coverAlt: "Cómo las tarifas eléctricas impactan tu operación diaria (y qué hacer para pagar menos)"
     },
     {
@@ -278,7 +278,7 @@ module.exports = {
       description: "La energía está en cada decisión diaria del local. Descubre cómo ganar visibilidad, reaccionar antes y reducir ineficiencias repetidas.",
       categoryKey: "multisucursal",
       publishedAt: "2026-04-16",
-      coverImage: "assets/blog/optimiza-tu-operacion-diaria-cada-decision-energetica-cuenta-cover.png",
+      coverImage: "assets/blog/optimiza-tu-operacion-diaria-cada-decision-energetica-cuenta-cover.jpg",
       coverAlt: "Optimiza tu operación diaria: cada decisión energética cuenta"
     },
     {
@@ -289,7 +289,7 @@ module.exports = {
       description: "La energía dejó de ser un costo fijo en retail. Aprende por qué el problema no es solo cuánto consumes, sino cómo decides con esa información.",
       categoryKey: "multisucursal",
       publishedAt: "2026-04-07",
-      coverImage: "assets/blog/el-problema-no-es-el-consumo-energetico-en-retail-es-la-falta-de-decisiones-cover.png",
+      coverImage: "assets/blog/el-problema-no-es-el-consumo-energetico-en-retail-es-la-falta-de-decisiones-cover.jpg",
       coverAlt: "El problema no es el consumo energético en retail. Es la falta de decisiones"
     },
     {
@@ -349,7 +349,7 @@ module.exports = {
       categoryKey: "multisucursal",
       publishedAt: "2024-10-03",
       readingTime: 4,
-      coverImage: "assets/blog/5-errores-gestion-energetica-cover.png",
+      coverImage: "assets/blog/5-errores-gestion-energetica-cover.jpg",
       coverAlt: "5 Errores Comunes en la Gestión Energética y Cómo Solucionarlos"
     },
     {
@@ -415,7 +415,7 @@ module.exports = {
       description: "Descubre cómo transformar el gesto simbólico de La Hora del Planeta en hábitos diarios de eficiencia energética en tu empresa con medidas prácticas y sostenibles.",
       categoryKey: "sostenibilidad",
       publishedAt: "2025-03-28",
-      coverImage: "assets/blog/la-hora-del-planeta-mas-que-apagar-las-luces-cover.png",
+      coverImage: "assets/blog/la-hora-del-planeta-mas-que-apagar-las-luces-cover.jpg",
       coverAlt: "La Hora del Planeta: Más que apagar las luces"
     },
     {
@@ -426,7 +426,7 @@ module.exports = {
       description: "Análisis trimestral de gestión energética: mide tu consumo, reduce costos y mejora la eficiencia de tu empresa con estrategias efectivas y herramientas como Clickie.",
       categoryKey: "multisucursal",
       publishedAt: "2025-03-31",
-      coverImage: "assets/blog/primer-trimestre-del-ano-como-medir-y-mejorar-tu-gestion-energetica-cover.png",
+      coverImage: "assets/blog/primer-trimestre-del-ano-como-medir-y-mejorar-tu-gestion-energetica-cover.jpg",
       coverAlt: "Primer trimestre del año: ¿Cómo medir y mejorar tu gestión energética?"
     },
     {
@@ -536,7 +536,7 @@ module.exports = {
       description: "Clickie participa en la Feria del Medio Ambiente de Vulco, mostrando cómo su tecnología mejora la eficiencia y sostenibilidad en la gestión energética.",
       categoryKey: "prensa",
       publishedAt: "2025-06-26",
-      coverImage: "assets/blog/clickie-en-la-feria-del-medio-ambiente-de-vulco-tecnologia-sostenibilidad-y-trabajo-conjunto-cover.png",
+      coverImage: "assets/blog/clickie-en-la-feria-del-medio-ambiente-de-vulco-tecnologia-sostenibilidad-y-trabajo-conjunto-cover.jpg",
       coverAlt: "Clickie en la Feria del Medio Ambiente de Vulco: tecnología, sostenibilidad y trabajo conjunto"
     },
     {
@@ -558,7 +558,7 @@ module.exports = {
       description: "Optimiza el uso de energía en tu planta industrial con gemelos digitales y tableros inteligentes. Descubre cómo Clickie mejora la eficiencia operativa y reduce la huella de carbono.",
       categoryKey: "industria",
       publishedAt: "2025-07-29",
-      coverImage: "assets/blog/asi-monitoreamos-la-energia-en-la-industria-que-son-los-gemelos-digitales-cover.png",
+      coverImage: "assets/blog/asi-monitoreamos-la-energia-en-la-industria-que-son-los-gemelos-digitales-cover.jpg",
       coverAlt: "Así monitoreamos la energía en la industria: ¿Qué son los gemelos digitales?"
     },
     {
@@ -592,7 +592,7 @@ module.exports = {
       categoryKey: "casos",
       publishedAt: "2025-07-03",
       readingTime: 4,
-      coverImage: "assets/blog/caso-exito-oxxo-energia-chile-cover.png",
+      coverImage: "assets/blog/caso-exito-oxxo-energia-chile-cover.jpg",
       coverAlt: "Caso de éxito: Cómo OXXO gestiona la energía de más de 230 tiendas en Chile con Clickie"
     },
     {
@@ -616,7 +616,7 @@ module.exports = {
       categoryKey: "casos",
       publishedAt: "2025-11-25",
       readingTime: 4,
-      coverImage: "assets/blog-starbucks.png",
+      coverImage: "assets/blog-starbucks.jpg",
       coverAlt: "Operación Starbucks con enfoque en eficiencia energética"
     },
     {
@@ -628,7 +628,7 @@ module.exports = {
       categoryKey: "sostenibilidad",
       publishedAt: "2025-10-08",
       readingTime: 4,
-      coverImage: "assets/blog-transicion.png",
+      coverImage: "assets/blog-transicion.jpg",
       coverAlt: "Representación visual de transición energética y sostenibilidad"
     },
     {
@@ -640,7 +640,7 @@ module.exports = {
       categoryKey: "eficiencia",
       publishedAt: "2025-09-30",
       readingTime: 5,
-      coverImage: "assets/blog-como-ayuda.png",
+      coverImage: "assets/blog-como-ayuda.jpg",
       coverAlt: "Ilustración de gestión energética empresarial con Clickie"
     },
     {
@@ -652,7 +652,7 @@ module.exports = {
       categoryKey: "prensa",
       publishedAt: "2025-09-30",
       readingTime: 5,
-      coverImage: "assets/blog-el-mercurio.png",
+      coverImage: "assets/blog-el-mercurio.jpg",
       coverAlt: "Cobertura de prensa de Clickie en El Mercurio"
     },
     {
@@ -664,7 +664,7 @@ module.exports = {
       categoryKey: "casos",
       publishedAt: "2025-09-22",
       readingTime: 5,
-      coverImage: "assets/blog-la-araucana.png",
+      coverImage: "assets/blog-la-araucana.jpg",
       coverAlt: "Caso de éxito de La Araucana junto a Clickie"
     },
     {
@@ -675,7 +675,7 @@ module.exports = {
       description: "Los datos energéticos solo generan valor cuando se convierten en decisiones. Descubre cómo pasar de medición a ahorro real.",
       categoryKey: "eficiencia",
       publishedAt: "2025-09-08",
-      coverImage: "assets/blog/transformar-datos-en-ahorros-asi-reduces-tus-costos-energeticos-cover.png",
+      coverImage: "assets/blog/transformar-datos-en-ahorros-asi-reduces-tus-costos-energeticos-cover.jpg",
       coverAlt: "Transformar datos en ahorros: así reduces tus costos energéticos"
     },
     {
@@ -728,7 +728,7 @@ module.exports = {
       description: "Conoce por qué el rol del gestor energético es clave para reducir desperdicios, mejorar eficiencia y sostener una estrategia empresarial responsable.",
       categoryKey: "eficiencia",
       publishedAt: "2024-10-03",
-      coverImage: "assets/blog/el-rol-del-gestor-energetico-clave-para-la-eficiencia-y-sostenibilidad-empresarial-cover.png"
+      coverImage: "assets/blog/el-rol-del-gestor-energetico-clave-para-la-eficiencia-y-sostenibilidad-empresarial-cover.jpg"
     },
     {
       slug: "piloto-de-avion-y-no-medico-forense-la-diferencia-de-hacer-gestion-energetica-con-datos-pasados-vs-datos-en-linea",
@@ -738,7 +738,7 @@ module.exports = {
       description: "Una comparación clara entre gestión reactiva y monitoreo en tiempo real para entender por qué los datos en línea cambian la toma de decisiones.",
       categoryKey: "eficiencia",
       publishedAt: "2024-10-03",
-      coverImage: "assets/blog/piloto-de-avion-y-no-medico-forense-la-diferencia-de-hacer-gestion-energetica-con-datos-pasados-vs-datos-en-linea-cover.png"
+      coverImage: "assets/blog/piloto-de-avion-y-no-medico-forense-la-diferencia-de-hacer-gestion-energetica-con-datos-pasados-vs-datos-en-linea-cover.jpg"
     },
     {
       slug: "potencia-tu-empresa-con-clickie-una-solucion-integral-para-la-gestion-energetica",

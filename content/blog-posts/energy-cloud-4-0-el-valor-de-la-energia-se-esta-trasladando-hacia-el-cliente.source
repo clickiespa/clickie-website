@@ -5,7 +5,7 @@
 
   <p>Durante décadas, el sistema eléctrico funcionó bajo una lógica relativamente simple: grandes centrales generaban electricidad, las redes la distribuían y los clientes consumían y pagaban una factura.</p>
   <figure class="article-figure">
-    <img src="../../assets/blog/energy-cloud-modelo-lineal-tradicional.png" alt="Diagrama del modelo eléctrico tradicional: una central genera, la red transmite y distribuye, y los clientes consumen" loading="lazy" decoding="async" />
+    <img src="../../assets/blog/energy-cloud-modelo-lineal-tradicional.jpg" alt="Diagrama del modelo eléctrico tradicional: una central genera, la red transmite y distribuye, y los clientes consumen" loading="lazy" decoding="async" />
     <figcaption>Figura 1. Modelo eléctrico tradicional: la energía fluye desde la generación centralizada hacia clientes que consumen y pagan una cuenta mensual.</figcaption>
   </figure>
   <p>Ese modelo está evolucionando.</p>
@@ -15,7 +15,7 @@
   <h2>De consumidores pasivos a participantes activos</h2>
   <p>El concepto de <em>Energy Cloud</em> describe un sistema en el que edificios, industrias, generación renovable, baterías y vehículos eléctricos pueden interactuar entre sí mediante plataformas digitales.</p>
   <figure class="article-figure">
-    <img src="../../assets/blog/energy-cloud-ecosistema-conectado.png" alt="Diagrama de una plataforma de gestión que conecta generación, almacenamiento, edificios, industria, alumbrado y vehículos eléctricos" loading="lazy" decoding="async" />
+    <img src="../../assets/blog/energy-cloud-ecosistema-conectado.jpg" alt="Diagrama de una plataforma de gestión que conecta generación, almacenamiento, edificios, industria, alumbrado y vehículos eléctricos" loading="lazy" decoding="async" />
     <figcaption>Figura 2. En la Energy Cloud, una plataforma de gestión conecta y coordina activos energéticos distribuidos para hacer más flexible la operación.</figcaption>
   </figure>
   <p>En este escenario, el cliente deja de ser únicamente el destinatario final de la electricidad. Puede generar energía, almacenarla, modificar su demanda y tomar decisiones según las condiciones de operación o los precios.</p>
@@ -43,7 +43,7 @@
   <p>Esto modifica también la manera de evaluar el servicio. El foco puede pasar de la tecnología instalada a los resultados alcanzados: ahorro económico, eficiencia operativa, confiabilidad y reducción de emisiones.</p>
   <p>La integración se vuelve esencial. La información de las facturas, el monitoreo de equipos y las herramientas de control tienen mayor potencial cuando funcionan como partes de una misma estrategia.</p>
   <figure class="article-figure">
-    <img src="../../assets/blog/energy-cloud-estrategia-integrada-resultados-medibles.png" alt="Diagrama de una estrategia integrada que conecta facturas, monitoreo, control, optimización y soporte experto con ahorro, eficiencia, control de sucursales y seguimiento ambiental" loading="lazy" decoding="async" />
+    <img src="../../assets/blog/energy-cloud-estrategia-integrada-resultados-medibles.jpg" alt="Diagrama de una estrategia integrada que conecta facturas, monitoreo, control, optimización y soporte experto con ahorro, eficiencia, control de sucursales y seguimiento ambiental" loading="lazy" decoding="async" />
     <figcaption>Figura 3. Una estrategia integrada conecta facturas, monitoreo, control, optimización y soporte experto para convertir información energética en resultados medibles.</figcaption>
   </figure>
   <p><strong>¿Quieres convertir los datos de tu operación en decisiones y ahorros medibles?</strong></p>

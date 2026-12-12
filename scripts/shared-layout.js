@@ -143,7 +143,8 @@
   function ensureSharedAssets() {
     var head = document.head;
 
-    if (head && !document.querySelector('link[data-shared-fontawesome="true"]')) {
+    // Solo se agrega si la página no trae ya la hoja de Font Awesome (evita cargarla dos veces).
+    if (head && !document.querySelector('link[data-shared-fontawesome="true"], link[href*="font-awesome"]')) {
       var fa = document.createElement("link");
       fa.rel = "stylesheet";
       fa.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";
@@ -466,7 +467,8 @@
   // no tiene esa página propia, cae a la versión común (raíz).
   function localUrl(path) {
     if (!country.localPages) {
-      return siteUrl(path);
+      // La portada se enlaza sin "index.html" para no duplicar la URL.
+      return siteUrl(path.replace(/^index\.html/, country.basePath));
     }
 
     var match = path.match(/^([^?#]*)(.*)$/);
