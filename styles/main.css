@@ -12098,6 +12098,7 @@ blockquote.interview-quote {
   height: 64px;
 }
 .award-logo img { width: auto; height: 100%; max-width: 200px; object-fit: contain; }
+.award-logo--seal { height: 96px; }
 .award-title {
   margin: 0 0 8px;
   color: #1F2A44;
