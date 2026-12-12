@@ -12006,77 +12006,161 @@ blockquote.interview-quote {
 
 
 /* ════════════════════════════════════════
-   RECONOCIMIENTOS Y ALIANZAS (inicio y Nosotros)
-   Los logos oficiales (Avonni, Corfo, ChileMass, ANESCO) pueden reemplazar
-   al ícono de cada tarjeta cuando estén disponibles.
+   RECONOCIMIENTOS Y ALIANZAS
+   Franja de logos en inicio (Chile y Perú), tarjetas en Nosotros y fila
+   "Nos respaldan" en el pie de página. Logos oficiales en
+   assets/logos/reconocimientos/.
 ════════════════════════════════════════ */
-.awards--home { padding: 40px 0 8px; }
-.awards-heading {
-  margin: 0 0 20px;
-  color: #2B2E6F;
-  font-size: var(--fs-small);
+.backing {
+  padding: 56px 0 24px;
+  background: var(--white);
+}
+.backing-label {
+  margin: 0 0 32px;
+  color: #20217F;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-align: center;
   text-transform: uppercase;
 }
-.awards-grid {
+.backing-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.backing-item + .backing-item { border-left: 1px solid #EAEAF0; }
+.backing-item > a,
+.backing-item > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 4px 24px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.backing-logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+}
+.backing-logo {
+  display: block;
+  width: auto;
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+.backing-logo--corfo { height: 44px; }
+.backing-logo--anesco { height: 64px; }
+.backing-item a:hover .backing-logo { transform: translateY(-2px); }
+.backing-caption {
+  max-width: 190px;
+  color: #55555F;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.backing-item a:hover .backing-caption { color: #20217F; }
+
+/* Nosotros: tarjetas con el logo oficial */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .award-card {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius-lg);
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid #EAEAF0;
+  border-radius: 12px;
   background: var(--white);
-  box-shadow: 0 4px 18px rgba(31, 42, 68, 0.06);
+  box-shadow: 0 4px 18px rgba(32, 33, 127, 0.06);
 }
-.award-icon {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: #2B2E6F;
-  font-size: 1.15rem;
+.award-logo {
+  display: flex;
+  align-items: center;
+  height: 64px;
 }
+.award-logo img { width: auto; height: 100%; max-width: 200px; object-fit: contain; }
 .award-title {
-  margin: 0 0 6px;
-  color: var(--dark);
-  font-size: 1rem;
+  margin: 0 0 8px;
+  color: #1F2A44;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
 }
 .award-desc {
   margin: 0;
   color: var(--text-body);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: 1.7;
 }
 .award-link {
   display: inline-block;
-  margin-top: 8px;
-  color: #2B2E6F;
-  font-size: 0.9rem;
+  margin-top: 12px;
+  color: #20217F;
   font-weight: 600;
 }
-.awards--page .awards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.awards--page .award-card { padding: 28px; }
-.awards--page .award-desc { font-size: var(--fs-body); line-height: 1.7; }
 .awards-more { margin: 28px 0 0; text-align: center; }
-.awards-more a { color: #2B2E6F; font-weight: 600; }
-@media (max-width: 1024px) {
-  .awards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.awards-more a { color: #20217F; font-weight: 600; }
+
+/* Pie de página: "Nos respaldan" */
+.footer-backing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 40px;
+  margin-bottom: 28px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer-backing-label {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.footer-backing-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 40px;
+}
+.footer-backing-logo {
+  display: block;
+  width: auto;
+  height: 40px;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+.footer-backing-logo--corfo { height: 26px; }
+.footer-backing-logo--chilemass { height: 44px; }
+
+@media (max-width: 900px) {
+  .backing-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .backing-item:nth-child(3) { border-left: 0; }
 }
 @media (max-width: 640px) {
-  .awards-grid, .awards--page .awards-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 1fr; }
+  .backing-logo-box { height: 60px; }
+  .backing-logo { height: 54px; }
+  .backing-logo--corfo { height: 36px; }
+  .backing-item > a, .backing-item > div { padding: 4px 12px; }
 }

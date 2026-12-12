@@ -506,6 +506,18 @@
     return siteUrl(page === "index.html" ? target.basePath : target.basePath + page);
   }
 
+  // Logos de reconocimientos y alianzas para el pie de página.
+  function footerBackingLogos() {
+    return [
+      ["avonni", "Premio Nacional de Innovación Avonni 2026"],
+      ["corfo", "Corfo"],
+      ["chilemass", "ChileMass"],
+      ["anesco", "ANESCO Chile"]
+    ].map(function (logo) {
+      return "<img src=\"" + siteUrl("assets/logos/reconocimientos/" + logo[0] + ".png") + "\" alt=\"" + logo[1] + "\" class=\"footer-backing-logo footer-backing-logo--" + logo[0] + "\" loading=\"lazy\" decoding=\"async\" />";
+    }).join("");
+  }
+
   function showStory(slug) {
     return !country.stories || country.stories.indexOf(slug) !== -1;
   }
@@ -812,6 +824,12 @@
     + "          <a href=\"" + comoFuncionaHref + "\" class=\"footer-link\">Cómo funciona</a>"
     + "          <a href=\"mailto:hola@clickie.io\" class=\"footer-link\">hola@clickie.io</a>"
     + "        </div>"
+    + "      </div>"
+    + "    </div>"
+    + "    <div class=\"footer-backing\">"
+    + "      <span class=\"footer-backing-label\">Nos respaldan</span>"
+    + "      <div class=\"footer-backing-logos\">"
+    +          footerBackingLogos()
     + "      </div>"
     + "    </div>"
     + "    <div class=\"footer-bottom\">"
