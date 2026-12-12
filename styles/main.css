@@ -12003,3 +12003,217 @@ blockquote.interview-quote {
   .article-download { flex-direction: column; align-items: stretch; padding: 22px 20px; }
   .article-content .article-download-btn { white-space: normal; text-align: center; }
 }
+
+
+/* ════════════════════════════════════════
+   RECONOCIMIENTOS Y ALIANZAS
+   Franja de logos en inicio (Chile y Perú), tarjetas en Nosotros y fila
+   "Nos respaldan" en el pie de página. Logos oficiales en
+   assets/logos/reconocimientos/.
+════════════════════════════════════════ */
+.backing {
+  padding: 56px 0 24px;
+  background: var(--white);
+}
+.backing-label {
+  margin: 0 0 32px;
+  color: #20217F;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.backing-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.backing-item + .backing-item { border-left: 1px solid #EAEAF0; }
+.backing-item > a,
+.backing-item > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 4px 24px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.backing-logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+}
+.backing-logo {
+  display: block;
+  width: auto;
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+.backing-logo--corfo { height: 44px; }
+.backing-logo--anesco { height: 64px; }
+.backing-item a:hover .backing-logo { transform: translateY(-2px); }
+.backing-caption {
+  max-width: 190px;
+  color: #55555F;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.backing-item a:hover .backing-caption { color: #20217F; }
+
+/* Nosotros: tarjetas con el logo oficial */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.award-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid #EAEAF0;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 4px 18px rgba(32, 33, 127, 0.06);
+}
+.award-logo {
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+.award-logo img { width: auto; height: 100%; max-width: 200px; object-fit: contain; }
+.award-logo--seal { height: 96px; }
+.award-title {
+  margin: 0 0 8px;
+  color: #1F2A44;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.award-desc {
+  margin: 0;
+  color: var(--text-body);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+.award-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #20217F;
+  font-weight: 600;
+}
+.awards-more { margin: 28px 0 0; text-align: center; }
+.awards-more a { color: #20217F; font-weight: 600; }
+
+/* Pie de página: "Nos respaldan" */
+.footer-backing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 40px;
+  margin-bottom: 28px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer-backing-label {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.footer-backing-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 40px;
+}
+.footer-backing-logo {
+  display: block;
+  width: auto;
+  height: 40px;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+.footer-backing-logo--corfo { height: 26px; }
+.footer-backing-logo--chilemass { height: 44px; }
+
+@media (max-width: 900px) {
+  .backing-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .backing-item:nth-child(3) { border-left: 0; }
+}
+@media (max-width: 640px) {
+  .awards-grid { grid-template-columns: 1fr; }
+  .backing-logo-box { height: 60px; }
+  .backing-logo { height: 54px; }
+  .backing-logo--corfo { height: 36px; }
+  .backing-item > a, .backing-item > div { padding: 4px 12px; }
+}
+
+
+/* ── Variante B: sello Avonni junto a los botones del inicio y franja de
+   logos monocromos que pasan a color al pasar el mouse ── */
+.hero-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+.hero-award-seal {
+  flex: 0 0 auto;
+  width: 84px;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(32, 33, 127, 0.18));
+  transition: transform 0.3s ease;
+}
+.hero-award:hover .hero-award-seal { transform: rotate(-6deg) scale(1.04); }
+.hero-award-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; text-align: left; }
+.hero-award-title { color: #1F2A44; font-size: 0.9375rem; font-weight: 700; }
+.hero-award-sub { color: #55555F; font-size: 0.8125rem; }
+.hero-award:hover .hero-award-title { color: #20217F; }
+
+.backing--b { padding: 40px 0 16px; }
+.backing--b .backing-label { margin-bottom: 24px; }
+.backing--b .backing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 64px;
+}
+.backing--b .backing-item + .backing-item { border-left: 0; }
+.backing--b .backing-item > a,
+.backing--b .backing-item > span { display: block; padding: 0; }
+.backing--b .backing-logo {
+  height: 52px;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+.backing--b .backing-logo--corfo { height: 36px; }
+.backing--b .backing-item:hover .backing-logo { filter: none; opacity: 1; }
+@media (max-width: 640px) {
+  .backing--b .backing-row { gap: 24px 36px; }
+  .backing--b .backing-logo { height: 44px; }
+  .backing--b .backing-logo--corfo { height: 30px; }
+  .hero-award-seal { width: 68px; }
+  .hero-award-title { font-size: 0.875rem; }
+}

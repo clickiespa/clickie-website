@@ -33,6 +33,20 @@ function escapeAttribute(value) {
   return escapeHtml(value).replace(/\n/g, " ");
 }
 
+// Fecha del último commit que tocó el archivo. La fecha de modificación del
+// disco no sirve: al clonar el repo todos los archivos quedan con la misma.
+function lastModifiedDate(relativePath) {
+  try {
+    const out = require("child_process")
+      .execFileSync("git", ["log", "-1", "--format=%cs", "--", relativePath], { cwd: rootDir, encoding: "utf8" })
+      .trim();
+    if (out) return out;
+  } catch (error) {
+    // Sin git disponible: se usa la fecha del archivo.
+  }
+  return fs.statSync(path.join(rootDir, relativePath)).mtime.toISOString().slice(0, 10);
+}
+
 function pageUrl(relativePath) {
   return new URL(relativePath, site.url).href;
 }
@@ -381,13 +395,13 @@ function buildBreadcrumbJsonLd(post) {
         "@type": "ListItem",
         position: 1,
         name: "Inicio",
-        item: pageUrl("index.html")
+        item: pageUrl("")
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Recursos",
-        item: pageUrl("index.html#recursos")
+        item: pageUrl("#recursos")
       },
       {
         "@type": "ListItem",
@@ -886,11 +900,12 @@ function buildSitemap() {
   const urls = htmlFiles
     .sort()
     .map((relativePath) => {
-      const stat = fs.statSync(path.join(rootDir, relativePath));
-      const lastmod = stat.mtime.toISOString().slice(0, 10);
+      const lastmod = lastModifiedDate(relativePath);
+      // La portada de cada país se publica sin "index.html" (URL canónica).
+      const cleanPath = relativePath.replace(/\\/g, "/").replace(/(^|\/)index\.html$/, "$1");
 
       return `  <url>
-    <loc>${escapeHtml(pageUrl(relativePath.replace(/\\/g, "/")))}</loc>
+    <loc>${escapeHtml(pageUrl(cleanPath))}</loc>
     <lastmod>${lastmod}</lastmod>
   </url>`;
     })

@@ -143,7 +143,8 @@
   function ensureSharedAssets() {
     var head = document.head;
 
-    if (head && !document.querySelector('link[data-shared-fontawesome="true"]')) {
+    // Solo se agrega si la página no trae ya la hoja de Font Awesome (evita cargarla dos veces).
+    if (head && !document.querySelector('link[data-shared-fontawesome="true"], link[href*="font-awesome"]')) {
       var fa = document.createElement("link");
       fa.rel = "stylesheet";
       fa.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css";
@@ -466,7 +467,8 @@
   // no tiene esa página propia, cae a la versión común (raíz).
   function localUrl(path) {
     if (!country.localPages) {
-      return siteUrl(path);
+      // La portada se enlaza sin "index.html" para no duplicar la URL.
+      return siteUrl(path.replace(/^index\.html/, country.basePath));
     }
 
     var match = path.match(/^([^?#]*)(.*)$/);
@@ -502,6 +504,18 @@
     }
 
     return siteUrl(page === "index.html" ? target.basePath : target.basePath + page);
+  }
+
+  // Logos de reconocimientos y alianzas para el pie de página.
+  function footerBackingLogos() {
+    return [
+      ["avonni", "Premio Nacional de Innovación Avonni 2026"],
+      ["corfo", "Corfo"],
+      ["chilemass", "ChileMass"],
+      ["anesco", "ANESCO Chile"]
+    ].map(function (logo) {
+      return "<img src=\"" + siteUrl("assets/logos/reconocimientos/" + logo[0] + ".png") + "\" alt=\"" + logo[1] + "\" class=\"footer-backing-logo footer-backing-logo--" + logo[0] + "\" loading=\"lazy\" decoding=\"async\" />";
+    }).join("");
   }
 
   function showStory(slug) {
@@ -810,6 +824,12 @@
     + "          <a href=\"" + comoFuncionaHref + "\" class=\"footer-link\">Cómo funciona</a>"
     + "          <a href=\"mailto:hola@clickie.io\" class=\"footer-link\">hola@clickie.io</a>"
     + "        </div>"
+    + "      </div>"
+    + "    </div>"
+    + "    <div class=\"footer-backing\">"
+    + "      <span class=\"footer-backing-label\">Nos respaldan</span>"
+    + "      <div class=\"footer-backing-logos\">"
+    +          footerBackingLogos()
     + "      </div>"
     + "    </div>"
     + "    <div class=\"footer-bottom\">"
