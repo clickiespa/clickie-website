@@ -352,10 +352,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Analytics ───────────────────────────── */
   const analytics = window.clickieAnalytics;
-  const normalizePath = (pathname) => pathname.replace(/\/+$/, '') || '/';
+  // Las URLs se publican sin ".html": /cotiza y /cotiza.html cuentan igual.
+  const normalizePath = (pathname) => pathname
+    .replace(/\.html$/, '')
+    .replace(/\/index$/, '/')
+    .replace(/\/+$/, '') || '/';
   const normalizeText = (value) => String(value || '').replace(/\s+/g, ' ').trim();
   const currentPath = normalizePath(window.location.pathname);
-  const isHomePage = currentPath === '/' || currentPath.endsWith('/index.html');
+  const isHomePage = currentPath === '/';
   const pageGroup = analytics?.getPageGroup?.(currentPath) || null;
   const trackedPageGroups = new Set(['home', 'soluciones', 'recursos', 'contacto', 'calculadora']);
 
@@ -395,18 +399,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!href) return false;
     if (href.startsWith('mailto:') || href.startsWith('tel:')) return true;
     if (href === '#contacto') return true;
-    return normalizePath(url?.pathname || '').endsWith('/cotiza.html');
+    return normalizePath(url?.pathname || '').endsWith('/cotiza');
   };
 
   const getContactType = (href, url) => {
     if (href.startsWith('mailto:')) return 'email';
     if (href.startsWith('tel:')) return 'telefono';
     if (href === '#contacto') return 'seccion_contacto';
-    if (normalizePath(url?.pathname || '').endsWith('/cotiza.html')) return 'cotizacion';
+    if (normalizePath(url?.pathname || '').endsWith('/cotiza')) return 'cotizacion';
     return 'contacto';
   };
 
-  const isCalculatorDestination = (url) => normalizePath(url?.pathname || '').endsWith('/recursos/calculadora.html');
+  const isCalculatorDestination = (url) => normalizePath(url?.pathname || '').endsWith('/recursos/calculadora');
   const getYouTubeVideoId = (url) => {
     if (!url) return '';
     if (url.hostname.includes('youtu.be')) {
