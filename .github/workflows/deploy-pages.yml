@@ -31,6 +31,9 @@ jobs:
       - name: Quitar archivos internos que no van a la web
         run: rm -rf apps-script
 
+      - name: Escribir menú y pie en el HTML de cada página
+        run: node scripts/prerender-layout.js
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

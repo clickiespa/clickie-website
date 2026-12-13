@@ -7,6 +7,19 @@
     return;
   }
 
+  // ─── Direcciones sin ".html" ──────────────────────────────────────
+  // La dirección oficial de cada página no lleva ".html" (ni "index.html"
+  // en la portada). GitHub Pages no permite redirecciones 301, así que quien
+  // llegue por un enlace antiguo con ".html" se lleva aquí a la dirección
+  // oficial. Solo en el dominio publicado, para no afectar pruebas locales.
+  if (/^(www\.)?clickie\.io$/.test(window.location.hostname) && /\.html$/.test(window.location.pathname)) {
+    var cleanLocation = window.location.pathname
+      .replace(/(^|\/)index\.html$/, "$1")
+      .replace(/\.html$/, "");
+    window.location.replace(cleanLocation + window.location.search + window.location.hash);
+    return;
+  }
+
   var siteRootUrl = new URL("../", currentScript.src);
   var currentUrl = new URL(window.location.href);
   var ATTRIBUTION_STORAGE_KEY = "clickie_attribution";
@@ -40,7 +53,8 @@
       flagClass: "metric-flag--peru",
       basePath: "pe/",
       // Páginas que ya tienen versión peruana dentro de /pe/.
-      // Agregar aquí cada página nueva (ej. "cotiza.html", "servicios/ubm.html")
+      // Agregar aquí cada página nueva (ej. "cotiza.html", "servicios/ubm.html";
+      // se anotan con .html, pero los enlaces se publican sin la extensión)
       // para que el menú y el CTA apunten a ella en vez de a la de Chile.
       localPages: ["index.html"],
       // Historias de clientes que también operan en Perú.
@@ -48,7 +62,7 @@
       footerCopy: "Ayudamos a empresas en Perú y Latinoamérica a optimizar su consumo energético, logrando ahorros reales y operaciones más sostenibles."
     }
   };
-  var SHARED_SECTIONS = /^(servicios\/|cotiza\.html|recursos\/|historias\/|nosotros|como-funciona\.html|blog\/|author\/)/;
+  var SHARED_SECTIONS = /^(servicios\/|cotiza(\.html)?$|recursos\/|historias\/|nosotros|como-funciona(\.html)?$|blog\/|author\/)/;
 
   function getRelativePath(url) {
     var rootPathname = siteRootUrl.pathname;
@@ -199,8 +213,21 @@
     head.appendChild(lusha);
   }
 
+  // Las páginas se publican sin ".html" (GitHub Pages sirve /cotiza desde
+  // cotiza.html), así que /cotiza, /cotiza.html y /index.html se comparan
+  // como la misma página.
   function normalizePath(pathname) {
-    return pathname.replace(/\/+$/, "") || "/";
+    return pathname
+      .replace(/\.html$/, "")
+      .replace(/\/index$/, "/")
+      .replace(/\/+$/, "") || "/";
+  }
+
+  // "servicios/ubm.html#faq" -> "servicios/ubm#faq"; "index.html" -> "".
+  function cleanPath(path) {
+    return String(path)
+      .replace(/(^|\/)index\.html(?=$|[?#])/, "$1")
+      .replace(/\.html(?=$|[?#])/, "");
   }
 
   function cleanAnalyticsParams(params) {
@@ -253,7 +280,7 @@
   function getPageGroup(pathname) {
     var path = normalizePath(pathname || window.location.pathname);
 
-    if (path === "/" || path === "/pe" || /\/index\.html$/.test(path)) {
+    if (path === "/" || path === "/pe") {
       return "home";
     }
 
@@ -261,11 +288,11 @@
       return "soluciones";
     }
 
-    if (/\/como-funciona\.html$/.test(path)) {
+    if (/\/como-funciona$/.test(path)) {
       return "como_funciona";
     }
 
-    if (/\/recursos\/calculadora\.html$/.test(path)) {
+    if (/\/recursos\/calculadora$/.test(path)) {
       return "calculadora";
     }
 
@@ -273,7 +300,7 @@
       return "recursos";
     }
 
-    if (/\/cotiza\.html$/.test(path)) {
+    if (/\/cotiza$/.test(path)) {
       return "contacto";
     }
 
@@ -281,7 +308,7 @@
       return "historias";
     }
 
-    if (path === "/nosotros.html" || /\/nosotros\//.test(path)) {
+    if (path === "/nosotros" || /\/nosotros\//.test(path)) {
       return "nosotros";
     }
 
@@ -460,7 +487,7 @@
   }
 
   function siteUrl(path) {
-    return new URL(path, siteRootUrl).href;
+    return new URL(cleanPath(path), siteRootUrl).href;
   }
 
   // URL de una página en la versión del país actual. Si el país todavía
@@ -487,7 +514,11 @@
     var target = COUNTRIES[targetCode];
     var page = isPeruPath ? currentRelPath.replace(/^pe\/?/, "") : currentRelPath;
 
-    page = page || "index.html";
+    // Se compara con localPages en su forma con ".html" (las URLs públicas no la llevan).
+    page = page.replace(/(^|\/)$/, "$1index.html");
+    if (!/\.html$/.test(page)) {
+      page += ".html";
+    }
 
     var hasLocalVersion = !target.localPages || target.localPages.indexOf(page) !== -1;
 

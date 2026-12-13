@@ -47,8 +47,16 @@ function lastModifiedDate(relativePath) {
   return fs.statSync(path.join(rootDir, relativePath)).mtime.toISOString().slice(0, 10);
 }
 
+// Las páginas se publican sin ".html" (GitHub Pages sirve /ruta desde
+// ruta.html) y la portada de cada carpeta sin "index.html".
+function cleanPath(relativePath) {
+  return String(relativePath)
+    .replace(/(^|\/)index\.html(?=$|[?#])/u, "$1")
+    .replace(/\.html(?=$|[?#])/u, "");
+}
+
 function pageUrl(relativePath) {
-  return new URL(relativePath, site.url).href;
+  return new URL(cleanPath(relativePath), site.url).href;
 }
 
 function extractMatch(contents, pattern) {
@@ -66,6 +74,7 @@ function normalizeComparableUrl(value) {
   url.hash = "";
   url.pathname = url.pathname
     .replace(/\/index\.html$/u, "/")
+    .replace(/\.html$/u, "")
     .replace(/\/+$/u, "/");
 
   return url.toString();
@@ -97,7 +106,7 @@ function slugToUrl(slug) {
 function relativeHref(fromRelativePath, toRelativePathWithHash) {
   const [targetPath, hash = ""] = toRelativePathWithHash.split("#");
   const fromDir = path.posix.dirname(fromRelativePath);
-  const relativePath = path.posix.relative(fromDir, targetPath) || ".";
+  const relativePath = cleanPath(path.posix.relative(fromDir, targetPath)) || "./";
 
   return hash ? `${relativePath}#${hash}` : relativePath;
 }
@@ -359,7 +368,7 @@ function renderPostCard(post) {
   const coverImage = resolveCoverImage(post);
   const coverAlt = resolveCoverAlt(post);
 
-  return `        <a href="blog/${post.slug}.html" class="blog-card" data-category="${escapeAttribute(post.categoryKey)}">
+  return `        <a href="blog/${post.slug}" class="blog-card" data-category="${escapeAttribute(post.categoryKey)}">
           <div class="blog-card-img"><img src="${escapeAttribute(buildImageSrc("../", coverImage))}" alt="${escapeAttribute(coverAlt)}" class="image-cover-fill" loading="lazy" decoding="async" /></div>
           <div class="blog-card-body">
             <span class="blog-card-tag">${escapeHtml(post.categoryLabel.toUpperCase())}</span>
@@ -375,7 +384,7 @@ function renderRelatedCard(post) {
   const coverImage = resolveCoverImage(post);
   const coverAlt = resolveCoverAlt(post);
 
-  return `        <a href="${escapeAttribute(post.slug)}.html" class="blog-card">
+  return `        <a href="${escapeAttribute(post.slug)}" class="blog-card">
           <div class="blog-card-img"><img src="${escapeAttribute(buildImageSrc("../../", coverImage))}" alt="${escapeAttribute(coverAlt)}" class="image-cover-fill" loading="lazy" decoding="async" /></div>
           <div class="blog-card-body">
             <span class="blog-card-tag">${escapeHtml(post.categoryLabel.toUpperCase())}</span>
@@ -546,7 +555,7 @@ ${(post.tags || []).map((tag) => `        <span>#${escapeHtml(cleanTag(tag))}</s
         <strong>Ir al sitio principal de Clickie</strong>
         <span class="article-nav-copy">Servicios, casos de éxito y contacto.</span>
       </a>
-      <a href="${escapeAttribute(`${nextTarget.slug}.html`)}" class="article-nav-card article-nav-card--next">
+      <a href="${escapeAttribute(nextTarget.slug)}" class="article-nav-card article-nav-card--next">
         <span class="article-nav-eyebrow">Leer siguiente</span>
         <strong>${escapeHtml(nextTarget.title)}</strong>
         <span class="article-nav-copy">Continúa explorando el blog de Clickie.</span>
@@ -961,6 +970,9 @@ function main() {
   writeFile(robotsFile, buildRobots());
 
   console.log(`Blog generado: ${enrichedPosts.length} artículos, índice, sitemap y robots.`);
+
+  // Deja el menú y el pie escritos en el HTML de las páginas recién generadas.
+  require("child_process").execFileSync(process.execPath, [path.join(__dirname, "prerender-layout.js")], { stdio: "inherit" });
 }
 
 main();
