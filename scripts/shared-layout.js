@@ -53,7 +53,7 @@
       flagClass: "metric-flag--peru",
       basePath: "pe/",
       // Páginas que ya tienen versión peruana dentro de /pe/.
-      // Agregar aquí cada página nueva (ej. "cotiza.html", "servicios/ubm.html";
+      // Agregar aquí cada página nueva (ej. "cotiza.html", "servicios/revision-facturas-electricas.html";
       // se anotan con .html, pero los enlaces se publican sin la extensión)
       // para que el menú y el CTA apunten a ella en vez de a la de Chile.
       localPages: ["index.html"],
@@ -223,7 +223,7 @@
       .replace(/\/+$/, "") || "/";
   }
 
-  // "servicios/ubm.html#faq" -> "servicios/ubm#faq"; "index.html" -> "".
+  // "servicios/revision-facturas-electricas.html#faq" -> "servicios/revision-facturas-electricas#faq"; "index.html" -> "".
   function cleanPath(path) {
     return String(path)
       .replace(/(^|\/)index\.html(?=$|[?#])/, "$1")
@@ -635,11 +635,11 @@
     + "  <button class=\"mobile-servicios-toggle menu-section-title\"><span>Servicios</span><i class=\"fa-solid fa-chevron-down dropdown-chevron menu-chevron\" aria-hidden=\"true\"></i></button>"
     + "  <div class=\"mobile-servicios-sub menu-section\">"
     + "    <span class=\"mobile-subheading menu-subheading\">Por Rubro</span>"
-    + "    <a href=\"" + localUrl("servicios/gestion-retail.html") + "\" class=\"" + mobileItemClass("servicios/gestion-retail.html", "mobile-item--featured-retail") + "\"><i class=\"fa-solid fa-store mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Retail</span></a>"
+    + "    <a href=\"" + localUrl("servicios/gestion-energetica-retail.html") + "\" class=\"" + mobileItemClass("servicios/gestion-energetica-retail.html", "mobile-item--featured-retail") + "\"><i class=\"fa-solid fa-store mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Retail</span></a>"
     + "    <a href=\"" + localUrl("servicios/eficiencia-energetica.html") + "\" class=\"" + mobileItemClass("servicios/eficiencia-energetica.html") + "\"><i class=\"fa-solid fa-industry mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Industria</span></a>"
     + "    <div class=\"mobile-sub-divider menu-divider\"></div>"
     + "    <span class=\"mobile-subheading menu-subheading\">Por Solución</span>"
-    + "    <a href=\"" + localUrl("servicios/ubm.html") + "\" class=\"" + mobileItemClass("servicios/ubm.html") + "\"><i class=\"fa-solid fa-file-lines mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>UBM — Gestión de Suministros</span></a>"
+    + "    <a href=\"" + localUrl("servicios/revision-facturas-electricas.html") + "\" class=\"" + mobileItemClass("servicios/revision-facturas-electricas.html") + "\"><i class=\"fa-solid fa-file-lines mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>UBM — Gestión de Suministros</span></a>"
     + "    <a href=\"" + localUrl("servicios/ems.html") + "\" class=\"" + mobileItemClass("servicios/ems.html") + "\"><i class=\"fa-solid fa-chart-column mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>EMS — Monitoreo y Optimización</span></a>"
     + "    <a href=\"" + localUrl("servicios/bms.html") + "\" class=\"" + mobileItemClass("servicios/bms.html") + "\"><i class=\"fa-solid fa-desktop mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>BMS — Control Inteligente</span></a>"
     + "    <a href=\"" + localUrl("servicios/remarcacion.html") + "\" class=\"" + mobileItemClass("servicios/remarcacion.html") + "\"><i class=\"fa-solid fa-bolt mobile-sub-icon menu-item-icon\" aria-hidden=\"true\"></i><span>Remarcación y Submetering</span></a>"
@@ -693,7 +693,7 @@
     + "                <span class=\"mega-dropdown-section-title\">POR RUBRO</span>"
     + "                <p class=\"mega-dropdown-section-copy\">Soluciones por industria.</p>"
     + "                <div class=\"mega-dropdown-items\">"
-    + "                  <a href=\"" + localUrl("servicios/gestion-retail.html") + "\" class=\"" + dropdownItemClass("servicios/gestion-retail.html", "mega-item--featured-retail") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/gestion-energetica-retail.html") + "\" class=\"" + dropdownItemClass("servicios/gestion-energetica-retail.html", "mega-item--featured-retail") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-store\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>Retail</strong><span>Eficiencia energética en tiendas y cadenas comerciales.</span></div>"
     + "                  </a>"
@@ -707,7 +707,7 @@
     + "                <span class=\"mega-dropdown-section-title\">POR SOLUCIÓN</span>"
     + "                <p class=\"mega-dropdown-section-copy\">Nuestras plataformas de gestión energética.</p>"
     + "                <div class=\"mega-dropdown-items mega-dropdown-items--2col\">"
-    + "                  <a href=\"" + localUrl("servicios/ubm.html") + "\" class=\"" + dropdownItemClass("servicios/ubm.html") + "\">"
+    + "                  <a href=\"" + localUrl("servicios/revision-facturas-electricas.html") + "\" class=\"" + dropdownItemClass("servicios/revision-facturas-electricas.html") + "\">"
     + "                    <div class=\"mega-item-icon\"><i class=\"fa-solid fa-file-invoice\" aria-hidden=\"true\"></i></div>"
     + "                    <div class=\"mega-item-content\"><strong>UBM</strong><span>Gestión de Suministros Eléctricos.</span></div>"
     + "                  </a>"
@@ -827,9 +827,9 @@
     + "      <div class=\"footer-col\">"
     + "        <h4>Servicios</h4>"
     + "        <div class=\"footer-links\">"
-    + "          <a href=\"" + localUrl("servicios/gestion-retail.html") + "\" class=\"footer-link\">Retail</a>"
+    + "          <a href=\"" + localUrl("servicios/gestion-energetica-retail.html") + "\" class=\"footer-link\">Retail</a>"
     + "          <a href=\"" + localUrl("servicios/eficiencia-energetica.html") + "\" class=\"footer-link\">Industria</a>"
-    + "          <a href=\"" + localUrl("servicios/ubm.html") + "\" class=\"footer-link\">UBM</a>"
+    + "          <a href=\"" + localUrl("servicios/revision-facturas-electricas.html") + "\" class=\"footer-link\">UBM</a>"
     + "          <a href=\"" + localUrl("servicios/ems.html") + "\" class=\"footer-link\">EMS</a>"
     + "          <a href=\"" + localUrl("servicios/bms.html") + "\" class=\"footer-link\">BMS</a>"
     + "          <a href=\"" + localUrl("servicios/remarcacion.html") + "\" class=\"footer-link\">Remarcación y Submetering</a>"
