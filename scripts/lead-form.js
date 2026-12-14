@@ -289,7 +289,7 @@
     'Cadenas de Comida', 'Cafeterías', 'Tiendas por Departamento',
     'Sucursales de Atención a Público', 'Industria / Manufactura', 'Otro'];
 
-  var SEDES = ['1', '2 a 5', '6 a 20', 'Más de 20', 'No lo sé'];
+  var SEDES = ['1', '2 a 5', '6 a 25', 'Más de 25', 'No lo sé'];
 
   function contactFormHtml() {
     return '' +

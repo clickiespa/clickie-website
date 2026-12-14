@@ -4730,11 +4730,13 @@ small { font-size: var(--fs-small); line-height: 1.6; }
   font-size: 1.15rem;
   color: inherit;
 }
-.feature-card h4 {
+.feature-card h4,
+.feature-card h3 {
   font-family: 'Raleway', 'Inter', sans-serif;
   margin-bottom: 8px;
   color: #1F2A44;
 }
+.feature-card h3 { font-size: var(--fs-body); font-weight: 600; line-height: 1.45; }
 .feature-card p {
   font-family: 'Open Sans', 'Inter', sans-serif;
   font-size: 0.95rem;
@@ -12217,3 +12219,14 @@ blockquote.interview-quote {
   .hero-award-seal { width: 68px; }
   .hero-award-title { font-size: 0.875rem; }
 }
+
+/* Tarjetas de resultados enlazadas (servicios/gestion-retail) */
+a.feature-card { display: block; text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+a.feature-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(32,33,127,0.10); }
+.feature-card .feature-icon--logo { width: auto; min-width: 0; height: 48px; padding: 0; background: none; border: 0; justify-content: flex-start; }
+.feature-card .feature-icon--logo img { height: 40px; width: auto; max-width: 140px; object-fit: contain; }
+
+/* Títulos de servicio con la palabra clave completa (UBM, Retail) */
+.subpage-hero h1.hero-title--keyword { max-width: 20ch; font-size: clamp(2rem, 3.3vw, 2.9rem); line-height: 1.12; }
+.subpage-hero h1.hero-title--keyword + .hero-desc { max-width: 52ch; }
+.subpage-features.retail-results { background: var(--white); }
