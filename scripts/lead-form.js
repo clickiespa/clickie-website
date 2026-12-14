@@ -45,6 +45,11 @@
       : 'Chile';
   }
 
+  // Ejemplo de teléfono según el país del sitio.
+  function phonePlaceholder() {
+    return getSiteCountry() === 'Perú' ? '+51 9 1234 5678' : '+56 9 1234 5678';
+  }
+
   function appendAttribution(data, attribution) {
     Object.keys(attribution).forEach(function (key) {
       if (attribution[key]) {
@@ -125,7 +130,7 @@
       '</div>' +
       '<div class="form-group">' +
         '<label class="form-label">Número de teléfono</label>' +
-        '<input class="form-input" type="tel" name="telefono" autocomplete="tel" placeholder="+56 9 1234 5678">' +
+        '<input class="form-input" type="tel" name="telefono" autocomplete="tel" placeholder="' + phonePlaceholder() + '">' +
       '</div>' +
       '<div class="form-group">' +
         '<label class="form-label">Cargo</label>' +
@@ -308,7 +313,7 @@
       '</div>' +
       '<div class="form-group">' +
         '<label class="form-label">Número de teléfono</label>' +
-        '<input class="form-input" type="tel" name="telefono" autocomplete="tel" placeholder="+56 9 1234 5678">' +
+        '<input class="form-input" type="tel" name="telefono" autocomplete="tel" placeholder="' + phonePlaceholder() + '">' +
       '</div>' +
       '<div class="form-group full-width">' +
         '<label class="form-label">Nombre de la empresa *</label>' +
