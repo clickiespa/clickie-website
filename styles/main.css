@@ -2594,6 +2594,23 @@ small { font-size: var(--fs-small); line-height: 1.6; }
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+/* Franja de clientes del inicio: cada logo trae su altura en --h
+   (calculada para que todos tengan el mismo peso visual). */
+.clients--hero .client-logo {
+  width: 150px;
+  min-width: 150px;
+  height: 60px;
+  padding: 0 6px;
+}
+.clients--hero .client-logo:hover {
+  background: transparent;
+}
+.clients--hero .client-logo img[style] {
+  height: var(--h);
+  width: auto;
+  max-height: none;
+  max-width: none;
+}
 .logo-img-h40 {
   height: 50px;
   max-height: none;
@@ -2666,14 +2683,6 @@ small { font-size: var(--fs-small); line-height: 1.6; }
 }
 .client-logo .logo-img-salcobrand {
   height: 40px;
-}
-.client-logo .logo-img-bupa {
-  height: 40px;
-  max-height: none;
-}
-.client-logo .logo-img-efe {
-  height: 44px;
-  max-height: none;
 }
 .client-logo .logo-img-copefrut {
   height: 58px;
@@ -5207,12 +5216,14 @@ small { font-size: var(--fs-small); line-height: 1.6; }
     max-width: 96px;
     max-height: 40px;
   }
-  .client-logo .logo-img-efe {
-    height: auto;
-    max-height: 40px;
+  .clients--hero .client-logo {
+    width: 108px;
+    min-width: 108px;
+    height: 48px;
+    padding: 0 4px;
   }
-  .client-logo .logo-img-bupa {
-    height: 34px;
+  .clients--hero .client-logo img[style] {
+    height: calc(var(--h) * 0.72);
   }
   .services-header,
   .testimonials-header,
