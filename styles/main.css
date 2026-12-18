@@ -2667,6 +2667,14 @@ small { font-size: var(--fs-small); line-height: 1.6; }
 .client-logo .logo-img-salcobrand {
   height: 40px;
 }
+.client-logo .logo-img-bupa {
+  height: 40px;
+  max-height: none;
+}
+.client-logo .logo-img-efe {
+  height: 44px;
+  max-height: none;
+}
 .client-logo .logo-img-copefrut {
   height: 58px;
   max-height: none;
@@ -5198,6 +5206,13 @@ small { font-size: var(--fs-small); line-height: 1.6; }
   .client-logo img {
     max-width: 96px;
     max-height: 40px;
+  }
+  .client-logo .logo-img-efe {
+    height: auto;
+    max-height: 40px;
+  }
+  .client-logo .logo-img-bupa {
+    height: 34px;
   }
   .services-header,
   .testimonials-header,
