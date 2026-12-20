@@ -56,7 +56,7 @@
       // Agregar aquí cada página nueva (ej. "cotiza.html", "servicios/revision-facturas-electricas.html";
       // se anotan con .html, pero los enlaces se publican sin la extensión)
       // para que el menú y el CTA apunten a ella en vez de a la de Chile.
-      localPages: ["index.html"],
+      localPages: ["index.html", "servicios/revision-facturas-electricas.html"],
       // Historias de clientes que también operan en Perú.
       stories: ["oxxo", "starbucks"],
       footerCopy: "Ayudamos a empresas en Perú y Latinoamérica a optimizar su consumo energético, logrando ahorros reales y operaciones más sostenibles."
