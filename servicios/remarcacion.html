@@ -15,6 +15,63 @@
   <meta name="description" content="Automatiza la remarcación de energía con Clickie: mide consumo por local, calcula cobros y genera proformas con trazabilidad." />
   <link rel="icon" type="image/png" href="../assets/favicon-clickie-gris.png" sizes="256x256" />
   <link rel="stylesheet" href="../styles/main.css" />
+  <!-- FAQPage: solo las preguntas visibles. Las marcadas POR VALIDAR en la página quedan fuera. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es la remarcación de energía?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La distribuidora factura un solo empalme por todo el inmueble. La remarcación mide el consumo de cada local o unidad y le asigna su parte, con la tarifa y los cargos que le corresponden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Tengo que cambiar mis remarcadores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Conectamos los remarcadores que ya tienes y el consumo de cada local llega solo a la plataforma, sin recorrer medidores a fin de mes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Para qué tipo de inmuebles sirve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para centros comerciales, edificios de oficinas, strip centers y cualquier inmueble donde la energía de varios locatarios llega en una sola factura."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué recibe cada locatario?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Una proforma antes de facturar, con las lecturas, el desglose por concepto, la tarifa aplicada y su historial de consumo. Así puede revisar su cobro sin pedirte la planilla."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo respondo un reclamo de un locatario?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada cobro queda con su lectura, tarifa y cargos trazables. Respondes con el historial y los documentos de ese local, sin revisar planillas una por una."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo ver consumos raros antes del cierre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La plataforma avisa de consumos nocturnos o fuera de patrón durante el mes, no cuando ya cerraste."
+      }
+    }
+  ]
+}
+  </script>
 
   <!-- seo:auto -->
   <link rel="canonical" href="https://clickie.io/servicios/remarcacion" />
@@ -102,8 +159,7 @@
         <div class="breadcrumb"><a href="../">Inicio</a> / <a href="../#servicios">Servicios</a> / Remarcación de Energía</div>
         <span class="section-label">Remarcación de Energía</span>
         <h1>Automatiza la remarcación y simplifica el cobro de energía</h1>
-        <p class="hero-desc">Mide el consumo de cada local, calcula su cobro y genera proformas automáticamente.</p>
-        <p class="remarcacion-hero-note">Menos planillas, menos reclamos y más trazabilidad.</p>
+        <p class="hero-desc">Mide cada local, calcula su cobro y genera su proforma.</p>
         <div class="hero-actions">
           <a href="#como-funciona" class="btn btn-primary btn-lg">Conoce cómo funciona</a>
         </div>
@@ -122,22 +178,18 @@
     <div class="text-center section-intro">
       <h2 class="section-title">De la lectura al cobro, sin <span class="highlight">planillas</span></h2>
     </div>
-    <div class="service-score-grid remarcacion-card-grid">
+    <div class="service-score-grid remarcacion-card-grid remarcacion-card-grid--icons">
       <article class="service-score-card service-score-card--primary remarcacion-info-card">
         <h3><i class="fa-solid fa-clock" aria-hidden="true"></i>Cierre de mes en minutos</h3>
-        <p>Genera y descarga proformas sin consolidar planillas manualmente.</p>
       </article>
       <article class="service-score-card service-score-card--secondary remarcacion-info-card">
         <h3><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i>Cobros fáciles de explicar</h3>
-        <p>Cada local recibe el detalle de su consumo, tarifa y cargos.</p>
       </article>
       <article class="service-score-card service-score-card--primary remarcacion-info-card">
         <h3><i class="fa-solid fa-bell" aria-hidden="true"></i>Alertas antes de que sea tarde</h3>
-        <p>Detecta consumos nocturnos y desvíos durante el mes.</p>
       </article>
       <article class="service-score-card service-score-card--secondary remarcacion-info-card">
         <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Todo en un solo lugar</h3>
-        <p>Historial, documentos, tarifas y consumos en una misma plataforma.</p>
       </article>
     </div>
   </div>
@@ -183,6 +235,10 @@
       </div>
     </div>
     <p class="remarcacion-section-note">Sin reemplazar tus medidores existentes.</p>
+    <!-- Video de remarcación: queda oculto mientras VIDEO_ID esté vacío (ver script al final de la página). -->
+    <div class="video-wrapper has-thumbnail ubm-video" id="remarcacionVideo" data-remarcacion-video hidden>
+      <button type="button" class="video-play-btn" aria-label="Reproducir video de remarcación"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -249,6 +305,167 @@
   </div>
 </section>
 
+<!-- ═══════ AUTODIAGNÓSTICO (CHECKLIST) ═══════ -->
+<section class="section section-surface-white section-compact ubm-check rem-check" id="autodiagnostico" aria-labelledby="rem-check-title">
+  <div class="container">
+    <div class="rem-check-layout">
+      <div class="ubm-check-intro rem-check-intro">
+        <span class="section-label">Autodiagnóstico</span>
+        <h2 class="section-title" id="rem-check-title">¿Tu cobro de energía a locatarios <span class="highlight">resiste un reclamo</span>?</h2>
+        <p>Marca lo que pasa hoy en tu inmueble. Para administradores de centros comerciales, edificios de oficinas y strip centers.</p>
+      </div>
+      <div class="rem-check-groups">
+        <div class="rem-check-group">
+          <h3 class="rem-check-group-title">Lecturas</h3>
+          <ul class="ubm-check-list" role="list">
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>Hay locales sin remarcador propio, o no sabes bien dónde está cada uno.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>A fin de mes alguien tiene que recorrer los medidores para anotar las lecturas.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>Para saber cuánto lleva consumido un local, hay que esperar el cierre.</span></label></li>
+          </ul>
+        </div>
+        <div class="rem-check-group">
+          <h3 class="rem-check-group-title">Tarifas</h3>
+          <ul class="ubm-check-list" role="list">
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>No tienes claro si cada local tiene asignada la tarifa que le corresponde.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>Cuando la distribuidora cambia sus cargos, hay que actualizar la planilla a mano.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>Los cargos fijos y de potencia se reparten sin un criterio escrito.</span></label></li>
+          </ul>
+        </div>
+        <div class="rem-check-group">
+          <h3 class="rem-check-group-title">Cobro al locatario</h3>
+          <ul class="ubm-check-list" role="list">
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>El cobro le llega al locatario sin lecturas, tarifa ni desglose por concepto.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>El locatario no puede ver su historial de consumo sin pedírtelo.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>Responder un reclamo toma días, porque hay que revisar planillas.</span></label></li>
+          </ul>
+        </div>
+        <div class="rem-check-group">
+          <h3 class="rem-check-group-title">Control durante el mes</h3>
+          <ul class="ubm-check-list" role="list">
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>Los consumos nocturnos o fuera de horario se notan recién en el cierre.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>El cierre de remarcación toma una semana o más.</span></label></li>
+            <li><label><input type="checkbox" data-rem-check /><span class="ubm-check-box" aria-hidden="true"></span><span>La información está repartida en planillas sueltas.</span></label></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ubm-check-result rem-check-result" aria-live="polite" data-rem-result>
+        <p class="ubm-check-score"><strong data-rem-count>0</strong> de <span data-rem-total>12</span> puntos</p>
+        <p class="ubm-check-message" data-rem-message>Marca las situaciones que reconoces en tu inmueble.</p>
+        <a href="#revisemos-tu-caso" class="case-study-link" data-rem-cta hidden>Revisemos tu caso <span>→</span></a>
+      </div>
+      <!-- Formulario de contacto de UBM (scripts/lead-form.js → mismo Apps Script, origen "remarcacion_landing").
+           Se abre con "Revisemos tu caso" y deja los puntos marcados escritos en el campo Mensaje. -->
+      <div class="ubm-contact-card rem-check-form" id="revisemos-tu-caso" data-rem-form hidden>
+        <h3>Revisemos tu caso</h3>
+        <p>Déjanos tus datos y te contactamos. Los puntos que marcaste quedan en el mensaje para preparar la reunión.</p>
+        <div data-contact-form data-form-type="remarcacion_landing"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Simplifica tu próximo cierre de mes</h2>
+      <p>Automatiza la remarcación, genera proformas y entrega trazabilidad a cada local.</p>
+      <div class="cta-actions">
+        <a href="../#contacto" class="btn btn-primary btn-lg">Hablemos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DESCARGABLES ═══════ -->
+<!-- TODO PDF: falta subir /descargas/caso-remarcacion.pdf. Cuando esté, quitar el atributo
+     "hidden" de esta sección. La tarjeta del checklist en PDF (con formulario) queda fuera por ahora. -->
+<section class="section section-surface-white section-compact rem-downloads" id="descargables" hidden>
+  <div class="container">
+    <div class="ubm-download-card">
+      <div class="ubm-download-icon" aria-hidden="true"><i class="fa-solid fa-file-arrow-down"></i></div>
+      <div class="ubm-download-text">
+        <h2>De 5 a 2 días: un cierre de remarcación sin planillas</h2>
+        <p>Cómo un centro comercial con 50 locales dejó de armar a mano el cobro de energía de cada locatario.</p>
+      </div>
+      <a href="/descargas/caso-remarcacion.pdf" class="btn btn-primary ubm-download-btn" download>Descargar el caso (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PREGUNTAS FRECUENTES ═══════ -->
+<!-- Las preguntas con "hidden" están POR VALIDAR: no van en el JSON-LD FAQPage del <head>.
+     Para publicarlas: quitar "hidden" de su <details> y agregar la misma pregunta y respuesta al JSON-LD. -->
+<section class="section faq section-compact" id="preguntas-frecuentes" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-header">
+        <h2 class="section-title" id="faq-title">Preguntas frecuentes</h2>
+        <p class="section-subtitle">¿Tienes otra duda? <a href="../#contacto">Escríbenos</a>.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Qué es la remarcación de energía?</summary>
+          <div class="faq-answer">
+            <p>La distribuidora factura un solo empalme por todo el inmueble. La remarcación mide el consumo de cada local o unidad y le asigna su parte, con la tarifa y los cargos que le corresponden.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Tengo que cambiar mis remarcadores?</summary>
+          <div class="faq-answer">
+            <p>No. Conectamos los remarcadores que ya tienes y el consumo de cada local llega solo a la plataforma, sin recorrer medidores a fin de mes.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Para qué tipo de inmuebles sirve?</summary>
+          <div class="faq-answer">
+            <p>Para centros comerciales, edificios de oficinas, strip centers y cualquier inmueble donde la energía de varios locatarios llega en una sola factura.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué recibe cada locatario?</summary>
+          <div class="faq-answer">
+            <p>Una proforma antes de facturar, con las lecturas, el desglose por concepto, la tarifa aplicada y su historial de consumo. Así puede revisar su cobro sin pedirte la planilla.</p>
+          </div>
+        </details>
+        <!-- POR VALIDAR -->
+        <details class="faq-item" hidden>
+          <summary>¿Clickie le factura a mis locatarios?</summary>
+          <div class="faq-answer">
+            <p>No. Clickie calcula el cobro y genera la proforma de cada local. La facturación sigue en manos de la administración del inmueble.</p>
+          </div>
+        </details>
+        <!-- POR VALIDAR -->
+        <details class="faq-item" hidden>
+          <summary>¿Qué pasa cuando la distribuidora cambia sus tarifas?</summary>
+          <div class="faq-answer">
+            <p>La plataforma aplica la tarifa vigente de cada punto al cierre de mes, así que el cambio no depende de actualizar una planilla a mano.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo respondo un reclamo de un locatario?</summary>
+          <div class="faq-answer">
+            <p>Cada cobro queda con su lectura, tarifa y cargos trazables. Respondes con el historial y los documentos de ese local, sin revisar planillas una por una.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo ver consumos raros antes del cierre?</summary>
+          <div class="faq-answer">
+            <p>Sí. La plataforma avisa de consumos nocturnos o fuera de patrón durante el mes, no cuando ya cerraste.</p>
+          </div>
+        </details>
+        <!-- POR VALIDAR -->
+        <details class="faq-item" hidden>
+          <summary>¿Cuánto demora la implementación?</summary>
+          <div class="faq-answer">
+            <p>En el caso de un centro comercial con 50 locales, la implementación tomó 4 semanas. El plazo depende de la cantidad de puntos y del estado de los remarcadores.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section section-surface-white section-compact">
   <div class="container">
     <div class="text-center section-intro">
@@ -258,7 +475,7 @@
     <div class="hero-stats hero-stats--ubm">
       <div class="hero-stat">
         <span class="hero-stat-heading" aria-hidden="true"><i class="fa-solid fa-clock hero-stat-icon"></i></span>
-        <span class="hero-stat-value">-70%</span>
+        <span class="hero-stat-value">-60%</span>
         <span class="hero-stat-label">tiempo de cierre mensual</span>
       </div>
       <div class="hero-stat">
@@ -280,23 +497,101 @@
   </div>
 </section>
 
-<section class="cta-banner">
-  <div class="container">
-    <div class="cta-inner">
-      <h2>Simplifica tu próximo cierre de mes</h2>
-      <p>Automatiza la remarcación, genera proformas y entrega trazabilidad a cada local.</p>
-      <div class="cta-actions">
-        <a href="../#contacto" class="btn btn-primary btn-lg">Hablemos</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- site-shell:footer (generado por scripts/prerender-layout.js: no editar aquí) -->
 <footer data-site-shell="footer" class="footer" role="contentinfo">  <div class="container">    <div class="footer-main">      <div class="footer-brand">        <a href="/" class="navbar-logo navbar-logo--light"><img src="/assets/logo-clickie-web.png" alt="Clickie" class="navbar-logo-full" />        </a>        <p>Ayudamos a empresas en Chile y Latinoamérica a optimizar su consumo energético, logrando ahorros reales y operaciones más sostenibles.</p>        <div class="social-links">          <a href="https://www.linkedin.com/company/onclickie" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></a>          <a href="https://www.youtube.com/@clickie4338" class="social-link" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-solid fa-play" aria-hidden="true"></i></a>          <a href="/recursos/blog" class="social-link" aria-label="Blog"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></a>        </div>      </div>      <div class="footer-col">        <h4>Servicios</h4>        <div class="footer-links">          <a href="/servicios/gestion-energetica-retail" class="footer-link">Retail</a>          <a href="/servicios/eficiencia-energetica" class="footer-link">Industria</a>          <a href="/servicios/revision-facturas-electricas" class="footer-link">UBM</a>          <a href="/servicios/ems" class="footer-link">EMS</a>          <a href="/servicios/bms" class="footer-link">BMS</a>          <a href="/servicios/remarcacion" class="footer-link">Remarcación y Submetering</a>        </div>      </div>      <div class="footer-col">        <h4>Historias de éxito</h4>        <div class="footer-links">          <a href="/historias/oxxo" class="footer-link">OXXO — Tiendas inteligentes</a>          <a href="/historias/copec" class="footer-link">COPEC — Estaciones de servicio</a>          <a href="/historias/lipigas" class="footer-link">LIPIGAS — Industria gasífera</a>          <a href="/historias/la-araucana" class="footer-link">La Araucana — Gestión sostenible</a>          <a href="/historias/preunic" class="footer-link">Preunic — Retail multisucursal</a>          <a href="/historias/tattersall" class="footer-link">Tattersall — Eficiencia operativa</a>          <a href="/historias/starbucks" class="footer-link">Starbucks — Consumo en tiendas</a>        </div>      </div>      <div class="footer-col">        <h4>Acceso rápido</h4>        <div class="footer-links">          <a href="https://app.clickie.io/" class="footer-link" target="_blank">Ingresar a la plataforma</a>          <a href="/recursos/blog" class="footer-link">Blog</a>          <a href="/como-funciona" class="footer-link">Cómo funciona</a>          <a href="mailto:hola@clickie.io" class="footer-link">hola@clickie.io</a>        </div>      </div>    </div>    <div class="footer-backing">      <span class="footer-backing-label">Nos respaldan</span>      <div class="footer-backing-logos"><img src="/assets/logos/reconocimientos/avonni.png" alt="Premio Nacional de Innovación Avonni 2026" class="footer-backing-logo footer-backing-logo--avonni" loading="lazy" decoding="async" /><img src="/assets/logos/reconocimientos/corfo.png" alt="Corfo" class="footer-backing-logo footer-backing-logo--corfo" loading="lazy" decoding="async" /><img src="/assets/logos/reconocimientos/chilemass.png" alt="ChileMass" class="footer-backing-logo footer-backing-logo--chilemass" loading="lazy" decoding="async" /><img src="/assets/logos/reconocimientos/anesco.png" alt="ANESCO Chile" class="footer-backing-logo footer-backing-logo--anesco" loading="lazy" decoding="async" />      </div>    </div>    <div class="footer-bottom">      <span class="footer-copy">© 2017–2026 Desarrollos y Proyectos Clickie SpA. Todos los derechos reservados.</span><div class="country-switch country-switch--footer" role="group" aria-label="Elegir país"><a href="/" class="country-switch-option is-active" hreflang="es-CL" data-country="cl" aria-current="true"><span class="metric-flag metric-flag--chile country-switch-flag" aria-hidden="true"></span><span>Chile</span></a><a href="/servicios/remarcacion?pais=pe" class="country-switch-option" hreflang="es-PE" data-country="pe"><span class="metric-flag metric-flag--peru country-switch-flag" aria-hidden="true"></span><span>Perú</span></a></div>      <div class="footer-legal">        <a href="https://es.clickie.io/tos" target="_blank" rel="noopener">Términos y condiciones</a>        <a href="https://es.clickie.io/privacy" target="_blank" rel="noopener">Política de privacidad</a>      </div>    </div>  </div></footer>
 <!-- /site-shell:footer -->
 
+<script>
+/* ── Video de remarcación (YouTube, carga diferida) ── */
+(function () {
+  // ID del video de YouTube (lo que va después de "youtu.be/" o "v=" en el enlace).
+  // Si se deja vacío, el bloque del video queda oculto.
+  var VIDEO_ID = 'GFLpnJBZKk8';
+  var box = document.querySelector('[data-remarcacion-video]');
+  if (!box || !VIDEO_ID) return;
+  box.hidden = false;
+  // Solo se carga la miniatura; el reproductor de YouTube recién se carga al hacer clic.
+  // Portada en alta (maxresdefault); si YouTube no la tiene, usa la estándar (hqdefault).
+  box.insertAdjacentHTML('afterbegin', '<img src="https://i.ytimg.com/vi/' + VIDEO_ID + '/maxresdefault.jpg" alt="Video de remarcación de energía de Clickie" class="video-thumbnail" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + VIDEO_ID + '/hqdefault.jpg\'" />');
+  box.addEventListener('click', function () {
+    if (box.dataset.playing) return;
+    box.dataset.playing = 'true';
+    box.classList.remove('has-thumbnail');
+    window.clickieAnalytics?.trackVideoStart({ video_id: VIDEO_ID, video_title: 'Remarcación de energía', video_provider: 'youtube', video_location: 'servicios_remarcacion', video_action: 'inline_play' });
+    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0" title="Remarcación de energía con Clickie" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  });
+})();
+
+/* ── Autodiagnóstico ── */
+(function () {
+  var checks = document.querySelectorAll('[data-rem-check]');
+  var result = document.querySelector('[data-rem-result]');
+  if (!checks.length || !result) return;
+  var countEl = result.querySelector('[data-rem-count]');
+  var messageEl = result.querySelector('[data-rem-message]');
+  var cta = result.querySelector('[data-rem-cta]');
+  var formBox = document.querySelector('[data-rem-form]');
+  var total = checks.length;
+  var lastSummary = '';
+  result.querySelector('[data-rem-total]').textContent = total;
+
+  // Texto con los puntos marcados, agrupados, para el campo Mensaje.
+  function summary() {
+    var lines = [];
+    document.querySelectorAll('.rem-check-group').forEach(function (group) {
+      var marked = [];
+      group.querySelectorAll('[data-rem-check]').forEach(function (c) {
+        if (c.checked) marked.push('- ' + c.closest('label').textContent.trim());
+      });
+      if (marked.length) lines.push(group.querySelector('.rem-check-group-title').textContent.trim() + ':', marked.join('\n'));
+    });
+    var n = document.querySelectorAll('[data-rem-check]:checked').length;
+    return 'Autodiagnóstico de remarcación (' + n + ' de ' + total + ' puntos marcados):\n' + lines.join('\n');
+  }
+
+  // Escribe el resumen en el Mensaje, salvo que la persona ya lo haya editado.
+  function fillMessage() {
+    var field = formBox && formBox.querySelector('textarea[name="mensaje"]');
+    if (!field) return;
+    if (field.value.trim() === '' || field.value === lastSummary) {
+      lastSummary = summary();
+      field.value = lastSummary;
+    }
+  }
+
+  function update() {
+    var n = 0;
+    checks.forEach(function (c) { if (c.checked) n++; });
+    countEl.textContent = n;
+    if (n === 0) {
+      messageEl.textContent = 'Marca las situaciones que reconoces en tu inmueble.';
+    } else if (n <= 3) {
+      messageEl.textContent = 'Vas bien, pero hay puntos donde se pierde tiempo o respaldo. Revisemos tu caso.';
+    } else {
+      messageEl.textContent = 'Ahí hay tiempo, dinero o respaldo en juego. Revisemos tu caso.';
+    }
+    cta.hidden = n === 0;
+    result.classList.toggle('is-active', n > 0);
+    result.classList.toggle('is-high', n >= 4);
+    if (formBox && !formBox.hidden) fillMessage();
+  }
+
+  cta.addEventListener('click', function (ev) {
+    if (!formBox) return;
+    ev.preventDefault();
+    formBox.hidden = false;
+    fillMessage();
+    formBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var first = formBox.querySelector('input[name="nombre"]');
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
+  });
+
+  checks.forEach(function (c) { c.addEventListener('change', update); });
+  update();
+})();
+</script>
 <script src="../scripts/shared-layout.js"></script>
 <script src="../scripts/main.js"></script>
+<script src="../scripts/lead-form.js"></script>
 </body>
 </html>
