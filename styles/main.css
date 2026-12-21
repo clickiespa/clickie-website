@@ -4540,6 +4540,42 @@ small { font-size: var(--fs-small); line-height: 1.6; }
 .remarcacion-info-card {
   min-height: 100%;
 }
+/* Fila de 4 beneficios con ícono grande (primer bloque de remarcación) */
+.remarcacion-card-grid--icons {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.remarcacion-card-grid--icons .service-score-card {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  text-align: center;
+}
+.remarcacion-card-grid--icons .service-score-card h3 {
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+.remarcacion-card-grid--icons .service-score-card h3 i {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: #2B2E6F;
+  font-size: 1.7rem;
+}
+@media (max-width: 768px) {
+  .service-score-grid.remarcacion-card-grid--icons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .remarcacion-card-grid--icons .service-score-card h3 { font-size: .98rem; }
+  .remarcacion-card-grid--icons .service-score-card h3 i { width: 60px; height: 60px; font-size: 1.4rem; }
+}
 .remarcacion-checklist .checklist-item p {
   font-weight: 600;
   color: #1F2A44;
@@ -11935,6 +11971,31 @@ blockquote.interview-quote {
   .ubm-check-intro { display: contents; }
   .ubm-check-list { order: 1; margin-top: var(--space-2); }
   .ubm-check-result { order: 2; }
+}
+
+/* ── Remarcación: autodiagnóstico en grupos (usa los estilos .ubm-check-*) ── */
+.rem-check-layout { max-width: 1040px; margin: 0 auto; }
+.rem-check-intro { max-width: 720px; margin: 0 auto var(--space-4); text-align: center; }
+.rem-check-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(24px, 4vw, 48px);
+}
+.rem-check-group-title {
+  margin: 0 0 12px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.rem-check-result { max-width: 720px; margin-left: auto; margin-right: auto; text-align: center; }
+.rem-check [hidden] { display: none; }
+.rem-check-form { max-width: 720px; margin: var(--space-4) auto 0; scroll-margin-top: 100px; }
+@media (max-width: 768px) {
+  .rem-check-intro { text-align: left; }
+  .rem-check-groups { grid-template-columns: 1fr; gap: 28px; }
+  .rem-check-result { text-align: left; }
 }
 
 /* ── UBM: bloque de descarga ───────────────────────────────── */
