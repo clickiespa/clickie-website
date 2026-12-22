@@ -4600,7 +4600,7 @@ small { font-size: var(--fs-small); line-height: 1.6; }
 /* Hero with image (two-column layout) */
 .subpage-hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: var(--space-8);
 }
@@ -4628,7 +4628,7 @@ small { font-size: var(--fs-small); line-height: 1.6; }
 }
 @media (max-width: 768px) {
   .subpage-hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
   .service-page .subpage-hero {

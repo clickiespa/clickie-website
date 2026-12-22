@@ -291,7 +291,9 @@
 
   var SEDES = ['1', '2 a 5', '6 a 25', 'Más de 25', 'No lo sé'];
 
-  function contactFormHtml() {
+  function contactFormHtml(opts) {
+    opts = opts || {};
+    var sedesLabel = opts.sedesLabel || '¿Cuántas sedes o locales tienen?';
     return '' +
       '<div class="form-grid form-grid--lead">' +
       '<div class="form-group">' +
@@ -319,7 +321,7 @@
         '<input class="form-input" type="text" name="cargo" required autocomplete="organization-title" placeholder="Tu cargo en la empresa">' +
       '</div>' +
       '<div class="form-group">' +
-        '<label class="form-label">¿Cuántas sedes o locales tienen? *</label>' +
+        '<label class="form-label">' + sedesLabel + ' *</label>' +
         '<select class="form-select" name="sedes" required>' +
           '<option value="">Selecciona</option>' +
           SEDES.map(function (i) { return '<option value="' + i + '">' + i + '</option>'; }).join('') +
@@ -329,7 +331,7 @@
         '<label class="form-label">Industria</label>' +
         '<select class="form-select" name="industria">' +
           '<option value="">Selecciona</option>' +
-          INDUSTRIAS.map(function (i) { return '<option value="' + i + '">' + i + '</option>'; }).join('') +
+          INDUSTRIAS.map(function (i) { return '<option value="' + i + '"' + (i === opts.industria ? ' selected' : '') + '>' + i + '</option>'; }).join('') +
         '</select>' +
       '</div>' +
       '<div class="form-group full-width">' +
@@ -345,7 +347,10 @@
 
   function buildContactForm(container) {
     var formType = container.getAttribute('data-form-type') || 'contacto';
-    container.innerHTML = '<form class="lead-form contact-lead-form" novalidate>' + contactFormHtml() + '</form>';
+    container.innerHTML = '<form class="lead-form contact-lead-form" novalidate>' + contactFormHtml({
+      sedesLabel: container.getAttribute('data-sedes-label'),
+      industria: container.getAttribute('data-industria')
+    }) + '</form>';
     var form = container.querySelector('form');
 
     var analytics = getAnalytics();
