@@ -4787,6 +4787,18 @@ small { font-size: var(--fs-small); line-height: 1.6; }
   font-size: 1.15rem;
   color: inherit;
 }
+/* Inicio de Perú: distribuidoras y pasos para empezar */
+.pe-red-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
+.pe-red-list li { background: var(--white); border: 1px solid #dcdcec; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 0.95rem; color: var(--dark); }
+.pe-pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 56px 0 0; padding: 0; list-style: none; counter-reset: paso; }
+.pe-pasos li { counter-increment: paso; border-top: 3px solid var(--primary); padding-top: 20px; }
+.pe-pasos li::before { content: counter(paso); display: block; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.pe-pasos strong { display: block; margin: 4px 0 8px; font-size: 1.1rem; color: var(--dark); }
+.pe-pasos span { display: block; line-height: 1.6; }
+@media (max-width: 768px) {
+  .pe-pasos { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+}
+
 .feature-card h4,
 .feature-card h3 {
   font-family: 'Raleway', 'Inter', sans-serif;
