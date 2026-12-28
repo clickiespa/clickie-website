@@ -29,7 +29,9 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Quitar archivos internos que no van a la web
-        run: rm -rf apps-script
+        # content/ guarda los borradores y una copia del sitio antiguo de HubSpot.
+        # Publicada, Google la lee como páginas duplicadas del blog.
+        run: rm -rf apps-script content
 
       - name: Escribir menú y pie en el HTML de cada página
         run: node scripts/prerender-layout.js
