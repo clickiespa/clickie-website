@@ -26,6 +26,13 @@ module.exports = {
     { key: "sostenibilidad", label: "Sostenibilidad" },
     { key: "prensa", label: "Prensa" }
   ],
+  // Países del filtro con banderas del blog. Un artículo sin "countries" se
+  // muestra en todos; con countries: ["cl"] solo aparece en Chile (tarifas,
+  // normas, montos o casos que no aplican en Perú).
+  countries: [
+    { key: "cl", label: "Chile", flagClass: "metric-flag--chile" },
+    { key: "pe", label: "Perú", flagClass: "metric-flag--peru" }
+  ],
   posts: [
     {
       slug: "checklist-revisar-factura-electrica",
@@ -40,6 +47,7 @@ module.exports = {
     },
     {
       slug: "como-una-revision-de-facturas-recupero-36-millones-para-una-cadena-retail",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/como-una-revision-de-facturas-recupero-36-millones-para-una-cadena-retail.source",
       title: "Cómo una revisión de facturas recuperó $36 millones para una cadena retail",
       subtitle: "Lecturas mal ingresadas por un centro comercial inflaron durante meses la cuenta de luz de una tienda. Así lo detectamos y lo corregimos.",
@@ -73,6 +81,7 @@ module.exports = {
     },
     {
       slug: "clickie-finalista-premio-avonni-2026",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/clickie-finalista-premio-avonni-2026.source",
       title: "Clickie es finalista del Premio Nacional de Innovación Avonni 2026",
       subtitle: "La nominación en Soluciones y Servicios Digitales Entel reconoce el trabajo de Clickie para convertir datos energéticos en decisiones concretas para las empresas.",
@@ -139,6 +148,7 @@ module.exports = {
     },
     {
       slug: "aqui-van-algunas-mezclas-el-alza-de-julio-carga-el-84-al-sector-comercial-esta-tu-operacion-lista",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/aqui-van-algunas-mezclas-el-alza-de-julio-carga-el-84-al-sector-comercial-esta-tu-operacion-lista.source",
       title: "El alza de julio carga el 84% al sector comercial: ¿está tu operación lista?",
       subtitle: "La baja del primer semestre fue transitoria: julio concentra ajustes, descongelamientos y nuevos contratos que golpean especialmente a la operación comercial.",
@@ -249,6 +259,7 @@ module.exports = {
     },
     {
       slug: "alza-tarifaria-julio-2026-retailers-multisucursal",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/alza-tarifaria-julio-2026-retailers-multisucursal.source",
       title: "Cómo prepararte para el alza tarifaria de julio de 2026: impacto del 10% en retailers multisucursal",
       subtitle: "El ajuste tarifario de julio de 2026 puede transformarse en un golpe de 6% a 10% para cadenas multisucursal si no se gestiona con datos por local.",
@@ -261,6 +272,7 @@ module.exports = {
     },
     {
       slug: "como-las-tarifas-electricas-impactan-tu-operacion-diaria-y-que-hacer-para-pagar-menos",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/como-las-tarifas-electricas-impactan-tu-operacion-diaria-y-que-hacer-para-pagar-menos.source",
       title: "Cómo las tarifas eléctricas impactan tu operación diaria (y qué hacer para pagar menos)",
       subtitle: "Picos de demanda, horarios y categoría tarifaria pueden encarecer una operación comercial mucho más de lo que parece.",
@@ -283,6 +295,7 @@ module.exports = {
     },
     {
       slug: "el-problema-no-es-el-consumo-energetico-en-retail-es-la-falta-de-decisiones",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/el-problema-no-es-el-consumo-energetico-en-retail-es-la-falta-de-decisiones.source",
       title: "El problema no es el consumo energético en retail. Es la falta de decisiones",
       subtitle: "En retail, el costo energético rara vez se explica solo por consumo: el verdadero problema suele ser no decidir a tiempo con datos por local.",
@@ -294,6 +307,7 @@ module.exports = {
     },
     {
       slug: "que-va-a-pasar-con-tu-factura-electrica-en-2026",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/que-va-a-pasar-con-tu-factura-electrica-en-2026.source",
       title: "¿Qué va a pasar con tu factura eléctrica en 2026?",
       subtitle: "El año eléctrico 2026 no se comporta parejo: entender qué cambia antes y después de julio es clave para anticipar impacto en la factura.",
@@ -398,6 +412,7 @@ module.exports = {
     },
     {
       slug: "monitoreo-de-agua",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/monitoreo-de-agua.source",
       title: "Monitoreo de Agua para un Reciclado Eficiente y Cumplimiento con la DGA",
       subtitle: "La trazabilidad del agua subterránea ya no es opcional: medir, transmitir y cumplir bien reduce riesgo regulatorio y mejora la gestión hídrica.",
@@ -453,6 +468,7 @@ module.exports = {
     },
     {
       slug: "nuevo-aumento-en-el-precio-de-la-electricidad-a-partir-de-julio-2025",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/nuevo-aumento-en-el-precio-de-la-electricidad-a-partir-de-julio-2025.source",
       title: "Nuevo aumento en el precio de la electricidad a partir de julio de 2025",
       subtitle: "Cuando suben las tarifas, la diferencia entre absorber el impacto o perder margen suele estar en qué tan bien gestionas el consumo.",
@@ -464,6 +480,7 @@ module.exports = {
     },
     {
       slug: "como-preparar-tu-tienda-para-ahorrar-energia-este-invierno",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/como-preparar-tu-tienda-para-ahorrar-energia-este-invierno.source",
       title: "¿Cómo preparar tu tienda para ahorrar energía este invierno?",
       subtitle: "Calefacción, iluminación y monitoreo: tres frentes concretos para pasar el invierno con más control y menos desperdicio.",
@@ -497,6 +514,7 @@ module.exports = {
     },
     {
       slug: "sabias-que-puedes-usar-tus-datos-del-coordinador-electrico-en-la-plataforma-clickie",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/sabias-que-puedes-usar-tus-datos-del-coordinador-electrico-en-la-plataforma-clickie.source",
       title: "¿Sabías que puedes usar tus datos del Coordinador Eléctrico en la Plataforma Clickie?",
       subtitle: "Si ya eres Cliente Libre, tus datos energéticos pueden integrarse directamente a Clickie y dejar de vivir en planillas o archivos sueltos.",
@@ -530,6 +548,7 @@ module.exports = {
     },
     {
       slug: "clickie-en-la-feria-del-medio-ambiente-de-vulco-tecnologia-sostenibilidad-y-trabajo-conjunto",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/clickie-en-la-feria-del-medio-ambiente-de-vulco-tecnologia-sostenibilidad-y-trabajo-conjunto.source",
       title: "Clickie en la Feria del Medio Ambiente de Vulco: tecnología, sostenibilidad y trabajo conjunto",
       subtitle: "Una jornada para mostrar cómo datos, monitoreo y cultura organizacional pueden convertir sostenibilidad en práctica operativa.",
@@ -563,6 +582,7 @@ module.exports = {
     },
     {
       slug: "como-grupo-tattersall-logro-eficiencia-energetica-con-clickie-un-caso-de-exito-en-sostenibilidad",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/como-grupo-tattersall-logro-eficiencia-energetica-con-clickie-un-caso-de-exito-en-sostenibilidad.source",
       title: "Cómo Grupo Tattersall logró eficiencia energética con Clickie: un caso de éxito en sostenibilidad",
       subtitle: "Más visibilidad, menos cargos evitables y una estrategia de control que empezó a escalar dentro de toda la operación.",
@@ -645,6 +665,7 @@ module.exports = {
     },
     {
       slug: "clickie-el-mercurio",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/clickie-el-mercurio.source",
       title: "Clickie en El Mercurio: startup que permite ahorrar hasta 20% en la cuenta de la luz",
       subtitle: "Cobertura de prensa sobre cómo Clickie ayuda a empresas a reducir consumo, visibilizar desvíos y operar con mayor control.",
@@ -657,6 +678,7 @@ module.exports = {
     },
     {
       slug: "la-araucana-co2",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/la-araucana-co2.source",
       title: "Cómo La Araucana redujo su huella de carbono un 14% con Clickie",
       subtitle: "Monitoreo flexible, alertas y acompañamiento estratégico para convertir metas ambientales en resultados medibles.",
@@ -712,6 +734,7 @@ module.exports = {
     },
     {
       slug: "el-impacto-del-aumento-de-tarifas-de-energia-electrica-en-chile",
+      countries: ["cl"],
       sourceFile: "content/blog-posts/el-impacto-del-aumento-de-tarifas-de-energia-electrica-en-chile.source",
       title: "El Impacto del Aumento de Tarifas de Energía Eléctrica en Chile",
       subtitle: "El alza de tarifas no solo aumenta costos: obliga a las empresas a entender mejor su consumo y adaptarse con gestión energética activa.",

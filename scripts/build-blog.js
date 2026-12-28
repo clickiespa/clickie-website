@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { site, categories, posts } = require("./blog-posts");
+const { site, categories, countries, posts } = require("./blog-posts");
 
 const rootDir = path.resolve(__dirname, "..");
 const blogDir = path.join(rootDir, "recursos", "blog");
@@ -368,7 +368,7 @@ function renderPostCard(post) {
   const coverImage = resolveCoverImage(post);
   const coverAlt = resolveCoverAlt(post);
 
-  return `        <a href="blog/${post.slug}" class="blog-card" data-category="${escapeAttribute(post.categoryKey)}">
+  return `        <a href="blog/${post.slug}" class="blog-card" data-category="${escapeAttribute(post.categoryKey)}" data-countries="${escapeAttribute((post.countries || countries.map((country) => country.key)).join(" "))}">
           <div class="blog-card-img"><img src="${escapeAttribute(buildImageSrc("../", coverImage))}" alt="${escapeAttribute(coverAlt)}" class="image-cover-fill" loading="lazy" decoding="async" /></div>
           <div class="blog-card-body">
             <span class="blog-card-tag">${escapeHtml(post.categoryLabel.toUpperCase())}</span>
@@ -661,17 +661,22 @@ function renderBlogIndex(allPosts) {
     <div class="breadcrumb"><a href="${escapeAttribute(homeHref)}">Inicio</a> / <a href="${escapeAttribute(resourcesHref)}">Recursos</a> / Blog</div>
     <h1>Blog de <span class="accent">Energía y Sostenibilidad</span></h1>
     <p class="hero-desc">Una biblioteca de ideas prácticas para reducir costos, profesionalizar la gestión energética y convertir sostenibilidad en ventaja competitiva.</p>
+    <div class="blog-countries" role="group" aria-label="Filtrar artículos por país">
+      <span class="blog-countries-label">Artículos para</span>
+${countries.map((country, index) => `      <button type="button" class="blog-country-btn${index === 0 ? " active" : ""}" data-country="${escapeAttribute(country.key)}" aria-pressed="${index === 0}"><span class="metric-flag ${escapeAttribute(country.flagClass)} blog-country-flag" aria-hidden="true"></span>${escapeHtml(country.label)}</button>`).join("\n")}
+    </div>
   </div>
 </section>
 
 <section class="section section-surface-white">
   <div class="container">
     <div class="blog-toolbar">
-      <div class="blog-filters">
-${categories.map((category) => `      <button class="blog-filter-btn${category.key === "all" ? " active" : ""}" data-filter="${escapeAttribute(category.key)}">${escapeHtml(category.label)}</button>`).join("\n")}
-      </div>
       <div class="blog-search">
+        <i class="fa-solid fa-magnifying-glass blog-search-icon" aria-hidden="true"></i>
         <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Buscar por palabra clave" aria-label="Buscar artículos del blog por palabra clave" />
+      </div>
+      <div class="blog-filters" role="group" aria-label="Filtrar artículos por tema">
+${categories.map((category) => `      <button class="blog-filter-btn${category.key === "all" ? " active" : ""}" data-filter="${escapeAttribute(category.key)}">${escapeHtml(category.label)}</button>`).join("\n")}
       </div>
     </div>
     <p class="blog-results-info" id="blogResultsInfo" aria-live="polite"></p>
@@ -704,7 +709,9 @@ const searchInput = document.getElementById('blogSearchInput');
 const resultsInfo = document.getElementById('blogResultsInfo');
 const cards = Array.from(document.querySelectorAll('.blog-card'));
 const filterButtons = Array.from(document.querySelectorAll('.blog-filter-btn'));
+const countryButtons = Array.from(document.querySelectorAll('.blog-country-btn'));
 let currentFilter = 'all';
+let currentCountry = 'cl';
 let currentPage = 1;
 let currentQuery = '';
 const requestedFilter = new URLSearchParams(window.location.search).get('categoria');
@@ -716,6 +723,26 @@ if (filterButtons.some((button) => button.dataset.filter === requestedFilter)) {
   });
 }
 
+function setCountry(code) {
+  currentCountry = code;
+  countryButtons.forEach((button) => {
+    const isActive = button.dataset.country === code;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+// Parte en el país que la persona ya eligió en el sitio (menú o ?pais=pe).
+// Ese dato lo define shared-layout.js, que se carga después de este script.
+document.addEventListener('DOMContentLoaded', () => {
+  const siteCountry = window.clickieSite && window.clickieSite.country;
+
+  if (countryButtons.some((button) => button.dataset.country === siteCountry)) {
+    setCountry(siteCountry);
+    applyBlogListing();
+  }
+});
+
 function getFilteredCards() {
   const normalizedQuery = normalizeText(currentQuery);
 
@@ -723,7 +750,9 @@ function getFilteredCards() {
     const matchesCategory = currentFilter === 'all' || card.dataset.category === currentFilter;
     const matchesQuery = !normalizedQuery || card.dataset.searchIndex.includes(normalizedQuery);
 
-    return matchesCategory && matchesQuery;
+    const matchesCountry = card.dataset.countries.split(' ').includes(currentCountry);
+
+    return matchesCategory && matchesQuery && matchesCountry;
   });
 }
 
@@ -848,6 +877,14 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((item) => item.classList.remove('active'));
     btn.classList.add('active');
     currentFilter = btn.dataset.filter;
+    currentPage = 1;
+    applyBlogListing();
+  });
+});
+
+countryButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    setCountry(btn.dataset.country);
     currentPage = 1;
     applyBlogListing();
   });
