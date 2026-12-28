@@ -45,18 +45,22 @@
     <div class="breadcrumb"><a href="../">Inicio</a> / <a href="../#recursos">Recursos</a> / Blog</div>
     <h1>Blog de <span class="accent">Energía y Sostenibilidad</span></h1>
     <p class="hero-desc">Una biblioteca de ideas prácticas para reducir costos, profesionalizar la gestión energética y convertir sostenibilidad en ventaja competitiva.</p>
+    <div class="blog-countries" role="group" aria-label="Filtrar artículos por país">
+      <span class="blog-countries-label">Artículos para</span>
+      <button type="button" class="blog-country-btn active" data-country="cl" aria-pressed="true"><span class="metric-flag metric-flag--chile blog-country-flag" aria-hidden="true"></span>Chile</button>
+      <button type="button" class="blog-country-btn" data-country="pe" aria-pressed="false"><span class="metric-flag metric-flag--peru blog-country-flag" aria-hidden="true"></span>Perú</button>
+    </div>
   </div>
 </section>
 
 <section class="section section-surface-white">
   <div class="container">
     <div class="blog-toolbar">
-      <div class="blog-countries" role="group" aria-label="Filtrar artículos por país">
-        <span class="blog-countries-label">Artículos para</span>
-        <button type="button" class="blog-country-btn active" data-country="cl" aria-pressed="true"><span class="metric-flag metric-flag--chile blog-country-flag" aria-hidden="true"></span>Chile</button>
-        <button type="button" class="blog-country-btn" data-country="pe" aria-pressed="false"><span class="metric-flag metric-flag--peru blog-country-flag" aria-hidden="true"></span>Perú</button>
+      <div class="blog-search">
+        <i class="fa-solid fa-magnifying-glass blog-search-icon" aria-hidden="true"></i>
+        <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Buscar por palabra clave" aria-label="Buscar artículos del blog por palabra clave" />
       </div>
-      <div class="blog-filters">
+      <div class="blog-filters" role="group" aria-label="Filtrar artículos por tema">
       <button class="blog-filter-btn active" data-filter="all">Todos</button>
       <button class="blog-filter-btn" data-filter="eficiencia">Eficiencia Energética</button>
       <button class="blog-filter-btn" data-filter="multisucursal">Multisucursal</button>
@@ -64,9 +68,6 @@
       <button class="blog-filter-btn" data-filter="industria">Industria</button>
       <button class="blog-filter-btn" data-filter="sostenibilidad">Sostenibilidad</button>
       <button class="blog-filter-btn" data-filter="prensa">Prensa</button>
-      </div>
-      <div class="blog-search">
-        <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Buscar por palabra clave" aria-label="Buscar artículos del blog por palabra clave" />
       </div>
     </div>
     <p class="blog-results-info" id="blogResultsInfo" aria-live="polite"></p>

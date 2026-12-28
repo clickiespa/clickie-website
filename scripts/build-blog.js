@@ -661,21 +661,22 @@ function renderBlogIndex(allPosts) {
     <div class="breadcrumb"><a href="${escapeAttribute(homeHref)}">Inicio</a> / <a href="${escapeAttribute(resourcesHref)}">Recursos</a> / Blog</div>
     <h1>Blog de <span class="accent">Energía y Sostenibilidad</span></h1>
     <p class="hero-desc">Una biblioteca de ideas prácticas para reducir costos, profesionalizar la gestión energética y convertir sostenibilidad en ventaja competitiva.</p>
+    <div class="blog-countries" role="group" aria-label="Filtrar artículos por país">
+      <span class="blog-countries-label">Artículos para</span>
+${countries.map((country, index) => `      <button type="button" class="blog-country-btn${index === 0 ? " active" : ""}" data-country="${escapeAttribute(country.key)}" aria-pressed="${index === 0}"><span class="metric-flag ${escapeAttribute(country.flagClass)} blog-country-flag" aria-hidden="true"></span>${escapeHtml(country.label)}</button>`).join("\n")}
+    </div>
   </div>
 </section>
 
 <section class="section section-surface-white">
   <div class="container">
     <div class="blog-toolbar">
-      <div class="blog-countries" role="group" aria-label="Filtrar artículos por país">
-        <span class="blog-countries-label">Artículos para</span>
-${countries.map((country, index) => `        <button type="button" class="blog-country-btn${index === 0 ? " active" : ""}" data-country="${escapeAttribute(country.key)}" aria-pressed="${index === 0}"><span class="metric-flag ${escapeAttribute(country.flagClass)} blog-country-flag" aria-hidden="true"></span>${escapeHtml(country.label)}</button>`).join("\n")}
-      </div>
-      <div class="blog-filters">
-${categories.map((category) => `      <button class="blog-filter-btn${category.key === "all" ? " active" : ""}" data-filter="${escapeAttribute(category.key)}">${escapeHtml(category.label)}</button>`).join("\n")}
-      </div>
       <div class="blog-search">
+        <i class="fa-solid fa-magnifying-glass blog-search-icon" aria-hidden="true"></i>
         <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Buscar por palabra clave" aria-label="Buscar artículos del blog por palabra clave" />
+      </div>
+      <div class="blog-filters" role="group" aria-label="Filtrar artículos por tema">
+${categories.map((category) => `      <button class="blog-filter-btn${category.key === "all" ? " active" : ""}" data-filter="${escapeAttribute(category.key)}">${escapeHtml(category.label)}</button>`).join("\n")}
       </div>
     </div>
     <p class="blog-results-info" id="blogResultsInfo" aria-live="polite"></p>
