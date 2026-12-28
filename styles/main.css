@@ -6190,7 +6190,7 @@ button.guia-card-cta:hover {
 .blog-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 2px 22px;
 }
 .blog-search {
   position: relative;
@@ -6230,23 +6230,26 @@ button.guia-card-cta:hover {
   font-size: var(--fs-small);
 }
 .blog-filter-btn {
-  background: var(--white);
-  border: 1.5px solid var(--gray-200);
-  border-radius: 100px;
   min-height: 32px;
-  padding: 5px 14px;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
   color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--transition);
   font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
 }
-.blog-filter-btn:hover,
+.blog-filter-btn:hover {
+  color: var(--secondary);
+}
 .blog-filter-btn.active {
-  background: var(--secondary);
-  border-color: var(--secondary);
-  color: var(--white);
+  border-bottom-color: var(--primary);
+  color: var(--secondary);
+  font-weight: 600;
 }
 
 /* ── Featured Article ─────────────────── */
@@ -6700,7 +6703,16 @@ button.guia-card-cta:hover {
 }
 @media (max-width: 768px) {
   .blog-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
-  .blog-filters { gap: 8px; }
+  /* En el celular los temas van en una sola línea que se desliza. */
+  .blog-filters {
+    flex-wrap: nowrap;
+    gap: 20px;
+    margin-right: calc(var(--space-3) * -1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .blog-filters::-webkit-scrollbar { display: none; }
+  .blog-filter-btn { flex-shrink: 0; min-height: 40px; }
   .blog-search-input { padding: 14px 18px 14px 48px; }
   .blog-search-icon { left: 19px; }
   .blog-card-img { height: 220px; }
