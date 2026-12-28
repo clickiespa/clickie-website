@@ -349,12 +349,23 @@ function buildShareUrls(post) {
   };
 }
 
+function postCountries(post) {
+  return post.countries || countries.map((country) => country.key);
+}
+
+// Un artículo solo recomienda otros que se ven en todos sus países: así, quien
+// lee desde Perú no llega a notas exclusivas de Chile.
+function isRecommendableFrom(candidate, currentPost) {
+  return candidate.slug !== currentPost.slug
+    && postCountries(currentPost).every((key) => postCountries(candidate).includes(key));
+}
+
 function buildRelatedPosts(allPosts, currentPost, limit) {
   const sameCategory = allPosts.filter(
-    (post) => post.slug !== currentPost.slug && post.categoryKey === currentPost.categoryKey
+    (post) => isRecommendableFrom(post, currentPost) && post.categoryKey === currentPost.categoryKey
   );
   const recentOthers = allPosts.filter(
-    (post) => post.slug !== currentPost.slug && post.categoryKey !== currentPost.categoryKey
+    (post) => isRecommendableFrom(post, currentPost) && post.categoryKey !== currentPost.categoryKey
   );
 
   return sameCategory.concat(recentOthers).slice(0, limit);
@@ -368,7 +379,7 @@ function renderPostCard(post) {
   const coverImage = resolveCoverImage(post);
   const coverAlt = resolveCoverAlt(post);
 
-  return `        <a href="blog/${post.slug}" class="blog-card" data-category="${escapeAttribute(post.categoryKey)}" data-countries="${escapeAttribute((post.countries || countries.map((country) => country.key)).join(" "))}">
+  return `        <a href="blog/${post.slug}" class="blog-card" data-category="${escapeAttribute(post.categoryKey)}" data-countries="${escapeAttribute(postCountries(post).join(" "))}">
           <div class="blog-card-img"><img src="${escapeAttribute(buildImageSrc("../", coverImage))}" alt="${escapeAttribute(coverAlt)}" class="image-cover-fill" loading="lazy" decoding="async" /></div>
           <div class="blog-card-body">
             <span class="blog-card-tag">${escapeHtml(post.categoryLabel.toUpperCase())}</span>
@@ -428,7 +439,7 @@ function buildBreadcrumbJsonLd(post) {
   };
 }
 
-function renderArticlePage(post, allPosts, previousPost, nextPost) {
+function renderArticlePage(post, allPosts, previousPost) {
   const relatedPosts = buildRelatedPosts(allPosts, post, 3);
   const share = buildShareUrls(post);
   const articlePath = `recursos/blog/${post.slug}.html`;
@@ -467,7 +478,9 @@ function renderArticlePage(post, allPosts, previousPost, nextPost) {
     articleSection: post.categoryLabel,
     ...(hasTags ? { keywords } : {})
   };
-  const nextTarget = nextPost || allPosts[0];
+  const position = allPosts.indexOf(post);
+  const nextTarget = allPosts.slice(position + 1).concat(allPosts.slice(0, position))
+    .find((candidate) => isRecommendableFrom(candidate, post));
   const prevLink = previousPost ? `<link rel="prev" href="${escapeAttribute(slugToUrl(previousPost.slug))}" />` : "";
   const nextLink = `<link rel="next" href="${escapeAttribute(slugToUrl(nextTarget.slug))}" />`;
 
@@ -996,8 +1009,7 @@ function main() {
 
   enrichedPosts.forEach((post, index) => {
     const previousPost = index === 0 ? null : enrichedPosts[index - 1];
-    const nextPost = index === enrichedPosts.length - 1 ? null : enrichedPosts[index + 1];
-    const pageHtml = renderArticlePage(post, enrichedPosts, previousPost, nextPost);
+    const pageHtml = renderArticlePage(post, enrichedPosts, previousPost);
 
     writeFile(path.join(blogDir, `${post.slug}.html`), pageHtml);
   });
