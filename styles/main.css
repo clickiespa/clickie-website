@@ -12130,6 +12130,40 @@ blockquote.interview-quote {
   .ubm-contact-card { padding: 24px 20px; }
 }
 
+/* ── Blog: nota con guías (títulos, iconos de sección y preguntas) ── */
+.article-guide h2 { font-size: 1.3rem; line-height: 1.4; margin: 40px 0 14px; }
+.article-guide .article-section-title { display: flex; align-items: center; gap: 12px; }
+.article-section-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--secondary);
+  font-size: 1.05rem;
+}
+.article-faq { display: grid; gap: 10px; margin-bottom: 32px; interpolate-size: allow-keywords; }
+.article-faq .faq-item { background: var(--gray-100); border: 0; border-radius: 12px; padding: 0 20px; }
+.article-faq .faq-item summary { padding: 16px 0; font-size: 1rem; line-height: 1.5; }
+.article-faq .faq-answer { padding: 0 28px 18px 0; }
+.article-faq .faq-answer p { margin: 0; }
+.article-faq .faq-item::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height .25s ease, content-visibility .25s allow-discrete;
+}
+.article-faq .faq-item[open]::details-content { height: auto; }
+@media (max-width: 640px) {
+  .article-guide h2 { font-size: 1.2rem; }
+  .article-faq .faq-item { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-faq .faq-item::details-content { transition: none; }
+}
+
 /* ── Blog: bloque de descarga y vista previa de páginas ────── */
 .article-download {
   display: flex;
