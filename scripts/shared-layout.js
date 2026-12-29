@@ -26,7 +26,7 @@
 
   // ─── País del sitio ───────────────────────────────────────────────
   // Chile vive en la raíz y Perú bajo /pe/. Las páginas comunes (servicios,
-  // cotiza, blog, guías, historias, nosotros, cómo funciona) no tienen
+  // cotiza, blog, guías, historias, nosotros, cómo funciona, textos legales) no tienen
   // versión por país: usan el último país que visitó la persona, para
   // que el menú, el CTA y los leads sigan en el país correcto.
   // También aceptan ?pais=pe / ?pais=cl (útil para enlaces de campañas).
@@ -62,7 +62,7 @@
       footerCopy: "Ayudamos a empresas en Perú y Latinoamérica a optimizar su consumo energético, logrando ahorros reales y operaciones más sostenibles."
     }
   };
-  var SHARED_SECTIONS = /^(servicios\/|cotiza(\.html)?$|recursos\/|historias\/|nosotros|como-funciona(\.html)?$|blog\/|author\/)/;
+  var SHARED_SECTIONS = /^(servicios\/|cotiza(\.html)?$|recursos\/|historias\/|nosotros|como-funciona(\.html)?$|terminos(\.html)?$|privacidad(\.html)?$|blog\/|author\/)/;
 
   function getRelativePath(url) {
     var rootPathname = siteRootUrl.pathname;
@@ -867,8 +867,8 @@
     + "      <span class=\"footer-copy\">© 2017–2026 Desarrollos y Proyectos Clickie SpA. Todos los derechos reservados.</span>"
     +        countrySwitch("footer")
     + "      <div class=\"footer-legal\">"
-    + "        <a href=\"https://es.clickie.io/tos\" target=\"_blank\" rel=\"noopener\">Términos y condiciones</a>"
-    + "        <a href=\"https://es.clickie.io/privacy\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a>"
+    + "        <a href=\"" + siteUrl("terminos.html") + "\" target=\"_blank\" rel=\"noopener\">Términos y condiciones</a>"
+    + "        <a href=\"" + siteUrl("privacidad.html") + "\" target=\"_blank\" rel=\"noopener\">Política de privacidad</a>"
     + "      </div>"
     + "    </div>"
     + "  </div>"

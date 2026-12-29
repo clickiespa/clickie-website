@@ -77,6 +77,10 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
+    <loc>https://clickie.io/privacidad</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://clickie.io/recursos/analisis-ems-2025/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
@@ -411,5 +415,9 @@
   <url>
     <loc>https://clickie.io/servicios/revision-facturas-electricas</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://clickie.io/terminos</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

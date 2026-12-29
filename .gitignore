@@ -25,3 +25,6 @@ node_modules/
 *.pdf
 __pycache__/
 *.pyc
+
+# Originales de los textos legales: no van al sitio ni al repositorio
+_legal-origen/
