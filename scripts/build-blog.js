@@ -442,6 +442,8 @@ function buildBreadcrumbJsonLd(post) {
 function renderArticlePage(post, allPosts, previousPost) {
   const relatedPosts = buildRelatedPosts(allPosts, post, 3);
   const share = buildShareUrls(post);
+  // Las notas exclusivas de Perú llevan las mismas etiquetas de idioma que /pe/.
+  const onlyPeru = postCountries(post).join() === "pe";
   const articlePath = `recursos/blog/${post.slug}.html`;
   const canonicalUrl = slugToUrl(post.slug);
   const articleCoverImage = resolveCoverImage(post);
@@ -485,7 +487,7 @@ function renderArticlePage(post, allPosts, previousPost) {
   const nextLink = `<link rel="next" href="${escapeAttribute(slugToUrl(nextTarget.slug))}" />`;
 
   return `<!DOCTYPE html>
-<html lang="es">
+<html lang="${onlyPeru ? "es-PE" : "es"}">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-376CDN0NFM"></script>
@@ -497,13 +499,13 @@ function renderArticlePage(post, allPosts, previousPost) {
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(post.title)} | Blog Clickie</title>
+  <title>${escapeHtml(post.seoTitle || `${post.title} | Blog Clickie`)}</title>
   <meta name="description" content="${escapeAttribute(post.description)}" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="author" content="Clickie" />
   <link rel="canonical" href="${escapeAttribute(canonicalUrl)}" />
   ${[prevLink, nextLink].filter(Boolean).join("\n  ")}
-  <meta property="og:locale" content="es_CL" />
+  <meta property="og:locale" content="${onlyPeru ? "es_PE" : "es_CL"}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Clickie" />
   <meta property="og:title" content="${escapeAttribute(post.title)}" />
