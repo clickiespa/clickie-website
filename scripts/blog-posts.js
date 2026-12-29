@@ -35,6 +35,19 @@ module.exports = {
   ],
   posts: [
     {
+      slug: "emergencia-electrica-el-nino-peru",
+      countries: ["pe"],
+      sourceFile: "content/blog-posts/emergencia-electrica-el-nino-peru.source",
+      title: "Emergencia eléctrica por El Niño en Perú: guías para locales y hogares",
+      seoTitle: "Emergencia eléctrica en Perú por El Niño: guías en PDF",
+      subtitle: "Qué cambia del 1 de enero al 31 de mayo de 2027 y cómo bajar el consumo de 11:00 a. m. a 5:00 p. m. Descarga las guías para locales y hogares.",
+      description: "Qué cambia del 1 de enero al 31 de mayo de 2027 y cómo bajar el consumo de 11:00 a. m. a 5:00 p. m. Descarga las guías para locales y hogares.",
+      categoryKey: "eficiencia",
+      publishedAt: "2026-12-29",
+      coverImage: "assets/blog/emergencia-electrica-el-nino-peru-cover.jpg",
+      coverAlt: "Portadas de las dos guías de Clickie para la emergencia eléctrica en Perú: una para locales y otra para hogares"
+    },
+    {
       slug: "checklist-revisar-factura-electrica",
       sourceFile: "content/blog-posts/checklist-revisar-factura-electrica.source",
       title: "Checklist: qué revisar en una factura eléctrica antes de darla por buena",
