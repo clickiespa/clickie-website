@@ -280,8 +280,8 @@ module.exports = {
       description: "Julio concentra los mayores cambios tarifarios del año para el sector comercial. Entiende qué está subiendo y cómo prepararte con datos por local.",
       categoryKey: "multisucursal",
       publishedAt: "2026-07-14",
-      coverImage: "assets/blog/que-va-a-pasar-con-tu-factura-electrica-en-2026-cover.jpg",
-      coverAlt: "Persona revisando una factura frente a una pantalla con análisis energético"
+      coverImage: "assets/blog/alza-julio-84-sector-comercial-cover-v2.jpg",
+      coverAlt: "Cuatro edificios de arcilla con piedras sobre el techo; la tienda carga la más grande"
     },
     {
       slug: "esg-datos-reales-trazabilidad-energia",
@@ -291,8 +291,8 @@ module.exports = {
       description: "Un buen reporte ESG necesita trazabilidad real, no solo consolidación de facturas. Descubre cómo mejorar la calidad del dato energético e hídrico.",
       categoryKey: "sostenibilidad",
       publishedAt: "2026-07-14",
-      coverImage: "assets/blog/esg-datos-reales-trazabilidad-energia-cover.jpg",
-      coverAlt: "ESG con datos reales: por qué una factura no alcanza para reportar energía, agua y gas"
+      coverImage: "assets/blog/esg-datos-reales-trazabilidad-energia-cover-v2.jpg",
+      coverAlt: "Bloque de concreto con una hoja en blanco encima y capas de arcilla de colores a la vista"
     },
     {
       slug: "que-hacen-distinto-los-lideres-en-sostenibilidad",
@@ -324,8 +324,8 @@ module.exports = {
       description: "Cómo se reparte la electricidad en un centro comercial, qué datos ayudan a entender el cobro de tu local y cómo ordenarlo si tienes muchas tiendas.",
       categoryKey: "multisucursal",
       publishedAt: "2026-06-23",
-      coverImage: "assets/blog/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall-cover.jpg",
-      coverAlt: "Luz en centros comerciales: cómo entender el cobro de tu local"
+      coverImage: "assets/blog/prorrateos-baja-visibilidad-centros-comerciales-cover-v2.jpg",
+      coverAlt: "Disco de concreto dividido entre cinco locales, uno de ellos cubierto por un vidrio opaco"
     },
     {
       slug: "tarifa-electrica-operacion-real",
