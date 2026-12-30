@@ -25,7 +25,7 @@
       <li>nuevas cargas eléctricas</li>
       <li>variaciones en demanda</li>
       </ul>
-      <p>Pero la tarifa no se revisa.</p>
+      <p>Pero <a href="/recursos/blog/tarifa-electrica-operacion-real" class="accent-link">la tarifa no se revisa</a>.</p>
       <p>Un cambio de tarifa puede generar ahorros relevantes sin modificar absolutamente nada en la operación. Es una decisión administrativa con impacto directo en el costo.</p>
       <h3>2. Potencia contratada sobredimensionada</h3>
       <p>Muchas empresas contratan potencia “por seguridad”. El razonamiento es entendible: evitar cortes o recargos.</p>
@@ -52,7 +52,7 @@
       </ul>
       <p>Esto abre la puerta a errores evidentes, como cobros asociados a sucursales que ya no están operativas o duplicidades que pasan desapercibidas.</p>
       <h2>La parte incómoda del diagnóstico</h2>
-      <p>Mientras el discurso del mercado se concentra en inteligencia artificial, dashboards y sistemas avanzados de gestión energética, una parte importante del ahorro sigue estando en un lugar mucho menos atractivo: la revisión sistemática de la factura.</p>
+      <p>Mientras el discurso del mercado se concentra en inteligencia artificial, dashboards y sistemas avanzados de gestión energética, una parte importante del ahorro sigue estando en un lugar mucho menos atractivo: <a href="/recursos/blog/checklist-revisar-factura-electrica" class="accent-link">la revisión sistemática de la factura</a>.</p>
       <p>No es sofisticado. No es visible. Pero es efectivo.</p>
       <p>Antes de instalar tecnología, tiene sentido asegurarse de que la base administrativa esté correctamente gestionada. De lo contrario, se construye sobre un error.</p>
       <p>En este punto, algunas organizaciones han empezado a estructurar este proceso como una capa formal dentro de su gestión energética, integrando la lectura, validación y optimización de facturas como parte del sistema.</p>
