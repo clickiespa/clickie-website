@@ -1,0 +1,67 @@
+<!-- ARTICLE_CONTENT_START -->
+<div class="article-content">
+<div class="article-guide">
+<p>La máxima demanda es el momento del mes en que tu local usó más electricidad a la vez, medido en kW. Una parte del cobro de potencia usa el promedio de tus dos demandas más altas de los últimos seis meses. Por eso, un solo pico puede encarecer varios recibos.</p>
+
+<h2>Energía y potencia no son lo mismo</h2>
+<div class="article-table" role="region" aria-label="Tabla comparativa" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Concepto</th><th scope="col">Unidad</th><th scope="col">Qué mide</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Energía</th><td>kWh</td><td>Cuánto usaste en todo el mes</td></tr>
+    <tr><th scope="row">Potencia</th><td>kW</td><td>Cuánto usaste al mismo tiempo</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Un ejemplo: un equipo de 10&nbsp;kW encendido 10 horas usa 100&nbsp;kWh. Diez equipos de 10&nbsp;kW encendidos una hora también usan 100&nbsp;kWh. La energía es la misma, pero la demanda del segundo caso es diez veces mayor.</p>
+
+<h2>Potencia contratada y máxima demanda</h2>
+<p>La <strong data-keep>potencia contratada</strong> es el máximo que tu suministro puede tomar según el contrato. La <strong data-keep>máxima demanda</strong> es lo que de verdad usaste. Mira en tu recibo cuál de las dos se está cobrando, porque la solución cambia:</p>
+<ul>
+  <li>Si se cobra según la demanda registrada, hay que evitar los picos.</li>
+  <li>Si se cobra una potencia fija mayor a la que usas, hay que pedir un ajuste a la distribuidora.</li>
+</ul>
+
+<h2>De dónde salen los picos</h2>
+<ul>
+  <li>Todos los equipos de aire acondicionado arrancan a la misma hora.</li>
+  <li>El local enciende todo junto al abrir.</li>
+  <li>Los hornos, cámaras de frío y aire acondicionado coinciden en la tarde.</li>
+  <li><a href="/recursos/blog/equipos-que-funcionan-pero-ya-estan-fallando-lo-que-la-curva-de-energia-detecta-antes-del-service" class="accent-link">Un equipo con fallas</a> trabaja más de lo normal.</li>
+</ul>
+
+<h2>Cómo bajar la máxima demanda</h2>
+<ol>
+  <li><strong data-keep>Encuentra el día y la hora del pico.</strong> El recibo no lo muestra: hace falta medir.</li>
+  <li><strong data-keep>Escalona el encendido.</strong> Evita que los equipos grandes arranquen a la vez.</li>
+  <li><strong data-keep>Mueve lo que se pueda mover.</strong> Carga de baterías, producción o lavado, por ejemplo.</li>
+</ol>
+<p>En un local se puede hacer a mano. En 50, cada uno tiene su pico, en otro día y por otros equipos. Y un solo pico puede pesar en el cobro hasta seis meses. Por eso, con muchas sedes hace falta medir y controlar a distancia, todos los días.</p>
+
+<h2>Preguntas frecuentes</h2>
+<div class="article-faq">
+  <details class="faq-item">
+    <summary>¿Por qué pago potencia si consumí poco?</summary>
+    <div class="faq-answer"><p>Porque el cobro puede venir de un pico anterior. La distribuidora considera las dos demandas más altas de los últimos seis meses.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Cuánto dura el efecto de un pico?</summary>
+    <div class="faq-answer"><p>Hasta seis meses en la parte del cobro que usa ese promedio.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Qué opciones tarifarias cobran potencia?</summary>
+    <div class="faq-answer"><p>MT2, MT3, MT4, BT2, BT3 y BT4. Las opciones BT5A y BT5B no la cobran por separado.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Se puede controlar la demanda a distancia?</summary>
+    <div class="faq-answer"><p>Sí. Con medición en tiempo real y control de equipos puedes programar encendidos y recibir un aviso antes del pico. Es parte de lo que hacemos en Clickie.</p></div>
+  </details>
+</div>
+
+<p><strong data-keep>¿Quieres entender qué hay detrás de tu cobro de potencia?</strong> <a href="https://clickie.io/pe/" class="accent-link">Conversemos sobre tus sedes</a>.</p>
+
+<hr style="margin: 32px 0 20px; border: 0; border-top: 1px solid var(--gray-200);" />
+<p>Fuentes: <a href="https://www.osinergmin.gob.pe/Resoluciones/pdf/2009/NormaOpcionesTarifariasResolucionOSINERGMIN-182-2009-OS-CD.pdf" target="_blank" rel="noopener" class="accent-link">Osinergmin, norma de opciones tarifarias</a> · <a href="https://www.pluz.pe/content/dam/distribuidora-per%C3%BA-rebranding/documentos-pluz/personas/Trifolio%20Obligaciones%20Pluz%20Julio%202025.pdf" target="_blank" rel="noopener" class="accent-link">Pluz, obligaciones y derechos, julio de 2025</a></p>
+</div>
+</div>
+<!-- ARTICLE_CONTENT_END -->

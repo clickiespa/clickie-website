@@ -1,0 +1,72 @@
+<!-- ARTICLE_CONTENT_START -->
+<div class="article-content">
+<div class="article-guide">
+<p>El monitoreo de energía en tiempo real mide cuánta electricidad usa tu local o tus equipos mientras la usan, y lo muestra en una plataforma. Sirve para corregir un problema el mismo día, sin esperar a que llegue el recibo.</p>
+
+<h2>Qué muestra que el recibo no muestra</h2>
+<div class="article-table" role="region" aria-label="Tabla comparativa" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Pregunta</th><th scope="col">Recibo</th><th scope="col">Monitoreo</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">¿Cuánto gasté en el mes?</th><td>Sí</td><td>Sí</td></tr>
+    <tr><th scope="row">¿A qué hora gasto más?</th><td>Solo punta y fuera de punta, en algunas opciones</td><td>Sí</td></tr>
+    <tr><th scope="row">¿Qué equipo gasta más?</th><td>No</td><td>Sí, si se mide por equipo</td></tr>
+    <tr><th scope="row"><a href="/recursos/blog/consumo-nocturno-retail-multisucursal" class="accent-link">¿Quedó algo encendido anoche?</a></th><td>No</td><td>Sí</td></tr>
+    <tr><th scope="row">¿Cuándo fue el pico de demanda?</th><td>No</td><td>Sí</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Cómo funciona</h2>
+<ol>
+  <li><strong data-keep>Medidores en el tablero eléctrico.</strong> Se instalan sobre los circuitos que interesa seguir.</li>
+  <li><strong data-keep>Envío de datos.</strong> Un equipo de comunicación los manda por internet.</li>
+  <li><strong data-keep>Software.</strong> Muestra el consumo por sede y por equipo, y lo compara.</li>
+  <li><strong data-keep>Alertas.</strong> Avisa cuando algo sale de lo normal.</li>
+  <li><strong data-keep>Acción.</strong> Alguien corrige. Sin este paso, el resto es solo información.</li>
+</ol>
+
+<h2>Cuándo conviene y cuándo no</h2>
+<p>Conviene si:</p>
+<ul>
+  <li>Tienes muchas sedes y quieres saber cuál mirar primero.</li>
+  <li>Pagas mucho por potencia o por horas de punta.</li>
+  <li>Quieres confirmar que los equipos se apagan fuera de horario.</li>
+  <li>Necesitas demostrar el ahorro de un proyecto.</li>
+</ul>
+<p>Puede esperar si todavía no revisaste tus recibos. Ese paso no requiere instalar nada y ayuda a elegir dónde medir.</p>
+
+<h2>Qué pedirle a un software de monitoreo</h2>
+<ul>
+  <li><a href="/recursos/blog/benchmark-energetico-multisucursal-comparar-sucursales-sin-castigar-al-local-equivocado" class="accent-link">Comparación entre sedes</a>, no solo el gráfico de cada una.</li>
+  <li>Historial que se pueda descargar.</li>
+  <li>Alertas con un responsable asignado.</li>
+  <li>Lectura de horas de punta y de máxima demanda.</li>
+  <li>Aviso cuando un medidor deja de enviar datos.</li>
+  <li>Soporte en Lima y regiones.</li>
+</ul>
+
+<h2>Preguntas frecuentes</h2>
+<div class="article-faq">
+  <details class="faq-item">
+    <summary>¿Hay que medir todos los equipos?</summary>
+    <div class="faq-answer"><p>No. Se empieza por el total del local y por los equipos que más usan, como aire acondicionado y refrigeración.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿La instalación corta la luz del local?</summary>
+    <div class="faq-answer"><p>Depende del tablero. Conviene revisarlo antes y programar el trabajo fuera del horario de atención.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿El monitoreo ahorra por sí solo?</summary>
+    <div class="faq-answer"><p>No. Muestra dónde está el problema. <a href="/recursos/blog/sin-revision-mensual-activa-tu-sistema-de-gestion-energetica-genera-reportes-pero-no-ahorros" class="accent-link">El ahorro llega</a> cuando alguien ajusta horarios, repara equipos o automatiza.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Qué software de monitoreo de energía hay para empresas en Perú?</summary>
+    <div class="faq-answer"><p>Hay software de fabricantes de medidores y plataformas con servicio. Clickie es del segundo tipo: monitorea, compara sedes y acompaña con expertos.</p></div>
+  </details>
+</div>
+
+<p><strong data-keep>¿Quieres saber qué sedes medir primero?</strong> <a href="https://clickie.io/pe/" class="accent-link">Empecemos por tus recibos</a>.</p>
+</div>
+</div>
+<!-- ARTICLE_CONTENT_END -->
