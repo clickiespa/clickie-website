@@ -1,0 +1,66 @@
+<!-- ARTICLE_CONTENT_START -->
+<div class="article-content">
+<div class="article-guide">
+<p>Para saber si el recibo o factura de luz de tu empresa está bien cobrado, revisa cinco cosas: la lectura del medidor, la opción tarifaria, la potencia, la energía reactiva y los cobros de meses anteriores. Si encuentras un error, la distribuidora debe devolverte lo cobrado de más, hasta por tres años hacia atrás.</p>
+
+<h2>Las cinco partes que conviene revisar</h2>
+<div class="article-table" role="region" aria-label="Tabla comparativa" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Parte del recibo</th><th scope="col">Qué mirar</th><th scope="col">Señal de alerta</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Lectura</th><td>Que coincida con el medidor</td><td>Consumo muy distinto al del año anterior</td></tr>
+    <tr><th scope="row">Opción tarifaria</th><td>BT5B, MT2, MT3 u otra</td><td><a href="/recursos/blog/tarifa-electrica-operacion-real" class="accent-link">La misma desde que abrió el local</a></td></tr>
+    <tr><th scope="row">Potencia</th><td>Los kW cobrados y su mes de origen</td><td>Un pico aislado que se sigue pagando</td></tr>
+    <tr><th scope="row">Energía reactiva</th><td>Si aparece como cargo</td><td>Se cobra todos los meses</td></tr>
+    <tr><th scope="row">Ajustes</th><td>Recuperos y cobros de otros meses</td><td>Un monto sin explicación</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong data-keep>La energía reactiva</strong> solo se cobra cuando supera el 30&nbsp;% de tu energía activa del mes. Si aparece seguido, suele resolverse con un arreglo en la instalación del local.</p>
+<p><strong data-keep>La opción tarifaria</strong> se puede cambiar, si tu medidor lo permite.</p>
+
+<h2>Si te cobraron de más o de menos</h2>
+<p>Hay dos figuras que conviene conocer:</p>
+<ul>
+  <li><strong data-keep>Reintegro.</strong> Es a tu favor. Cubre hasta tres años hacia atrás y puedes elegir entre un descuento en los próximos recibos o un solo pago en efectivo.</li>
+  <li><strong data-keep>Recupero.</strong> Es a favor de la distribuidora, cuando te cobró de menos. Cubre hasta 12 meses y se paga en 10 cuotas iguales, sin intereses.</li>
+</ul>
+
+<h2>Cómo reclamar</h2>
+<ol>
+  <li><strong data-keep>Presenta el reclamo a tu distribuidora.</strong> Es gratis y puede ser por escrito, teléfono, web o en persona. Ten a mano el número de suministro y pide el código de reclamo.</li>
+  <li><strong data-keep>Espera la respuesta.</strong> El plazo va de 10 a 30 días hábiles, según el tipo de reclamo.</li>
+  <li><strong data-keep>Si no estás de acuerdo, apela.</strong> Tienes 15 días hábiles y la apelación la resuelve Osinergmin.</li>
+</ol>
+<p>Mientras el reclamo está en trámite, no te pueden exigir el monto reclamado ni cortar el servicio por él. Sí debes pagar la parte que no reclamas.</p>
+
+<h2>Si tienes muchas sedes</h2>
+<p>Revisar un recibo toma minutos. Con 80 locales son 960 recibos al año, de distribuidoras distintas y con cinco puntos que mirar en cada uno. Además, cada reclamo tiene sus plazos y alguien debe seguirlos. Los errores pequeños son los más difíciles de ver y, mes a mes, también suman.</p>
+
+<h2>Preguntas frecuentes</h2>
+<div class="article-faq">
+  <details class="faq-item">
+    <summary>¿Tengo que pagar el recibo si estoy reclamando?</summary>
+    <div class="faq-answer"><p>Pagas la parte que no está en reclamo. El monto reclamado no te lo pueden exigir mientras se resuelve.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Cuántos años hacia atrás me pueden devolver?</summary>
+    <div class="faq-answer"><p>Hasta tres años, cuando el cobro de más viene de un error de medición o de facturación.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Qué pasa si la distribuidora no responde a tiempo?</summary>
+    <div class="faq-answer"><p>En general, el reclamo se considera aceptado a tu favor, salvo que vaya contra una norma o afecte a otra persona.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Quién revisa los recibos de luz de una empresa con muchos locales en Perú?</summary>
+    <div class="faq-answer"><p>Clickie revisa recibos de todas las distribuidoras del país, <a href="/recursos/blog/benchmark-energetico-multisucursal-comparar-sucursales-sin-castigar-al-local-equivocado" class="accent-link">compara las sedes entre sí</a> y gestiona los reclamos. La primera auditoría es gratis para empresas con más de 25 sedes.</p></div>
+  </details>
+</div>
+
+<p><strong data-keep>¿Quieres revisar tus recibos?</strong> <a href="https://clickie.io/pe/" class="accent-link">Conoce cómo trabajamos</a> o escríbenos a <a href="mailto:hola@clickie.io" class="accent-link">hola@clickie.io</a>.</p>
+
+<hr style="margin: 32px 0 20px; border: 0; border-top: 1px solid var(--gray-200);" />
+<p>Fuentes: <a href="https://gnsur.petroperu.com.pe/documentospetroperu/Gu%C3%ADadeorientacionparalapresentaci%C3%B3ndereclamos.pdf" target="_blank" rel="noopener" class="accent-link">Guía de Osinergmin para presentar reclamos</a> · <a href="https://www.pluz.pe/content/dam/distribuidora-per%C3%BA-rebranding/documentos-pluz/personas/Trifolio%20Obligaciones%20Pluz%20Julio%202025.pdf" target="_blank" rel="noopener" class="accent-link">Pluz, obligaciones y derechos, julio de 2025</a></p>
+</div>
+</div>
+<!-- ARTICLE_CONTENT_END -->

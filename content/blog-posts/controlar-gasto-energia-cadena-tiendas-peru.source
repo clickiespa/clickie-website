@@ -1,0 +1,69 @@
+<!-- ARTICLE_CONTENT_START -->
+<div class="article-content">
+<div class="article-guide">
+<p>Para controlar el gasto de energía de una cadena de tiendas conviene ir en tres pasos: ordenar los recibos de todas las sedes, medir los locales que más gastan y controlar a distancia los equipos que más consumen. El primer paso no requiere instalar nada.</p>
+
+<h2>Paso 1: ordena los recibos</h2>
+<p>Reúne los recibos de los últimos 12 meses de cada sede. En una cadena es común tener varias distribuidoras, por ejemplo Luz del Sur y Pluz en Lima, y otras en regiones. Cada una entrega la información a su manera.</p>
+<p>Con los recibos juntos ya puedes responder:</p>
+<ul>
+  <li>¿Qué sedes concentran el gasto?</li>
+  <li>¿Cuáles pagan energía reactiva?</li>
+  <li>¿Cuáles siguen en la opción tarifaria con la que abrieron?</li>
+  <li>¿Qué <a href="/recursos/blog/benchmark-energetico-multisucursal-comparar-sucursales-sin-castigar-al-local-equivocado" class="accent-link">locales parecidos gastan muy distinto</a>?</li>
+</ul>
+<p>Con cinco tiendas alcanza con un Excel. Con 50 son 600 recibos al año, en formatos distintos, y el archivo queda desactualizado cada mes.</p>
+
+<h2>Paso 2: mide donde importa</h2>
+<p>El recibo muestra cuánto gastaste en el mes. No muestra a qué hora ni con qué equipo. Para eso se instala medición en el tablero del local.</p>
+<p>No hace falta medir todas las tiendas desde el primer día. Empieza por las que más gastan y por las que se alejan de sus pares.</p>
+
+<h2>Paso 3: controla los equipos</h2>
+<p>En una tienda, el gasto suele estar en el aire acondicionado, la refrigeración y la iluminación. Con control a distancia puedes fijar horarios y temperaturas para todos los locales, y recibir un aviso cuando uno se sale de la norma. En el verano de 2027 ayuda aún más, por la <a href="/recursos/blog/emergencia-electrica-el-nino-peru" class="accent-link">emergencia eléctrica por El Niño</a>.</p>
+
+<h2>Qué tipo de empresas ayudan</h2>
+<div class="article-table" role="region" aria-label="Tabla comparativa" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Tipo de empresa</th><th scope="col">Qué hace</th><th scope="col">Cuándo sirve</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Consultora energética</th><td>Estudia una sede y entrega un informe</td><td>Necesitas un diagnóstico puntual</td></tr>
+    <tr><th scope="row">Proveedor de medidores</th><td>Instala equipos y entrega datos</td><td>Tienes un equipo que los analice</td></tr>
+    <tr><th scope="row">Proveedor de energía</th><td>Vende energía a usuarios libres</td><td>Tienes sedes de alta demanda</td></tr>
+    <tr><th scope="row">Gestión energética multisede</th><td>Revisa recibos, mide, controla y da seguimiento</td><td>Tienes muchos locales y poco tiempo</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Clickie está en el último grupo. Trabajamos con cadenas de retail y con recibos de todas las distribuidoras del país.</p>
+
+<h2>Qué preguntar antes de contratar</h2>
+<ol>
+  <li>¿Trabajan con las distribuidoras de todas mis sedes?</li>
+  <li>¿Puedo empezar solo con los recibos?</li>
+  <li>¿Quién hace el reclamo si aparece un cobro indebido?</li>
+  <li>¿Cómo van a demostrar el ahorro?</li>
+  <li>¿Qué pasa con mis datos si termina el contrato?</li>
+</ol>
+
+<h2>Qué resultado se puede esperar</h2>
+<p>Depende de los horarios, las tarifas y los equipos. Como referencia, clientes de retail de Clickie en Chile han logrado entre 10&nbsp;% y 20&nbsp;% de ahorro. <a href="/recursos/casos-de-exito" class="accent-link">Mira los casos</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+<div class="article-faq">
+  <details class="faq-item">
+    <summary>¿Qué empresas ayudan a controlar el gasto de energía de una cadena en Perú?</summary>
+    <div class="faq-answer"><p>Hay consultoras, proveedores de medidores, proveedores de energía y empresas de gestión multisede. Clickie pertenece a estas últimas: revisa recibos, mide el consumo y controla equipos a distancia.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Tengo que instalar medidores para empezar?</summary>
+    <div class="faq-answer"><p>No. La revisión de recibos empieza con los documentos que ya tienes.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Sirve si mis locales están en centros comerciales?</summary>
+    <div class="faq-answer"><p>Sí. En ese caso se revisan las lecturas, el precio y el prorrateo que aplica la administración.</p></div>
+  </details>
+</div>
+
+<p><strong data-keep>¿Tienes más de 25 sedes?</strong> La primera auditoría es gratis. <a href="https://clickie.io/pe/" class="accent-link">Solicita una reunión</a>.</p>
+</div>
+</div>
+<!-- ARTICLE_CONTENT_END -->

@@ -1,0 +1,79 @@
+<!-- ARTICLE_CONTENT_START -->
+<div class="article-content">
+<div class="article-guide">
+<p>Una auditoría energética es una revisión detallada de cómo usa la energía una empresa y de dónde puede ahorrar. Es obligatoria para entidades y empresas del Estado sobre cierto consumo. Para las empresas privadas es voluntaria.</p>
+
+<h2>Quién está obligado</h2>
+<div class="article-table" role="region" aria-label="Tabla comparativa" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Tipo de organización</th><th scope="col">¿Es obligatoria?</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Entidades y empresas del Estado, sobre el consumo que fija la norma</th><td>Sí, cada dos años</td></tr>
+    <tr><th scope="row">Empresas privadas</th><td>No</td></tr>
+  </tbody>
+</table>
+</div>
+<p>La regla está en el Decreto Supremo 011-2021-EM. El límite vigente para el Estado es un consumo eléctrico mensual mayor a 4 UIT. En julio de 2026, el Ministerio de Energía y Minas publicó un proyecto para actualizar esos rangos.</p>
+
+<h2>Por qué hacerla si no es obligatoria</h2>
+<ul>
+  <li>Quieres invertir y necesitas saber por dónde empezar.</li>
+  <li>El gasto subió y quieres entender la causa.</li>
+  <li>Buscas certificar la norma ISO 50001.</li>
+  <li>Tu casa matriz o tus clientes piden <a href="/recursos/blog/esg-datos-reales-trazabilidad-energia" class="accent-link">metas de reducción</a>.</li>
+</ul>
+
+<h2>Qué debe entregar</h2>
+<ol>
+  <li><strong data-keep>Consumo actual</strong>, por sede, área y equipos principales.</li>
+  <li><strong data-keep>Línea base</strong>, para comparar después.</li>
+  <li><strong data-keep>Lista de oportunidades</strong>, con ahorro estimado, inversión y tiempo de retorno.</li>
+  <li><strong data-keep>Orden de prioridad</strong>, para saber qué hacer primero.</li>
+  <li><strong data-keep>Forma de comprobar</strong> el ahorro de cada medida.</li>
+</ol>
+<p>Si el informe no trae inversión y retorno, será difícil que Finanzas lo apruebe.</p>
+
+<h2>Auditoría energética o revisión de recibos</h2>
+<div class="article-table" role="region" aria-label="Tabla comparativa" tabindex="0">
+<table>
+  <thead><tr><td></td><th scope="col">Revisión de recibos</th><th scope="col">Auditoría energética</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Qué mira</th><td>Lo que te cobran</td><td>Cómo usas la energía</td></tr>
+    <tr><th scope="row">Requiere visita</th><td>No</td><td>Sí</td></tr>
+    <tr><th scope="row">Ahorro que busca</th><td>Cobros indebidos, tarifa, potencia</td><td>Equipos, horarios, procesos</td></tr>
+    <tr><th scope="row">Conviene empezar por aquí si</th><td>Tienes muchas sedes</td><td>Tienes una planta o un edificio grande</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Se pueden combinar. La revisión de recibos muestra qué sedes merecen una auditoría en campo.</p>
+
+<h2>Después del informe</h2>
+<p>El informe es el punto de partida. Para convertirlo en ahorro, asigna un responsable por medida, empieza por las que no requieren inversión y <a href="/recursos/blog/sin-revision-mensual-activa-tu-sistema-de-gestion-energetica-genera-reportes-pero-no-ahorros" class="accent-link">revisa el consumo cada mes</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+<div class="article-faq">
+  <details class="faq-item">
+    <summary>¿La auditoría energética es obligatoria para una empresa privada en Perú?</summary>
+    <div class="faq-answer"><p>No. La obligación es para entidades y empresas del Estado sobre cierto nivel de consumo.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Cada cuánto se hace?</summary>
+    <div class="faq-answer"><p>En el Estado, cada dos años. En una empresa privada conviene repetirla cuando cambian los equipos, los procesos o los horarios.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Qué documentos necesito para empezar?</summary>
+    <div class="faq-answer"><p>Los recibos de los últimos 12 meses, una lista de equipos principales y los horarios de operación.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿La auditoría gratuita de Clickie es una auditoría energética completa?</summary>
+    <div class="faq-answer"><p>Es una primera revisión del gasto a partir de tus recibos. Muestra qué sedes se desvían y dónde conviene profundizar. Es gratis para empresas con más de 25 sedes.</p></div>
+  </details>
+</div>
+
+<p><strong data-keep>¿Quieres saber por dónde empezar?</strong> <a href="https://clickie.io/pe/" class="accent-link">Solicita la primera revisión</a>.</p>
+
+<hr style="margin: 32px 0 20px; border: 0; border-top: 1px solid var(--gray-200);" />
+<p>Fuentes: <a href="https://busquedas.elperuano.pe/dispositivo/NL/1952967-3" target="_blank" rel="noopener" class="accent-link">Decreto Supremo 011-2021-EM</a> · <a href="https://www.gob.pe/institucion/minem/noticias/1426190-minem-publica-proyecto-que-actualiza-los-criterios-para-realizar-auditorias-energeticas-en-entidades-del-sector-publico" target="_blank" rel="noopener" class="accent-link">Ministerio de Energía y Minas, proyecto de julio de 2026</a></p>
+</div>
+</div>
+<!-- ARTICLE_CONTENT_END -->

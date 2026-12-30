@@ -1,0 +1,66 @@
+<!-- ARTICLE_CONTENT_START -->
+<div class="article-content">
+<div class="article-guide">
+<p>La opción tarifaria que le conviene a tu empresa depende de cuánto consumes entre las 18:00 y las 23:00, que son las horas de punta. Si tu local usa poca energía en ese tramo, conviene una opción que mida la punta por separado. Puedes elegirla tú y cambiarla.</p>
+
+<h2>Qué mide cada opción</h2>
+<p>Las letras indican la conexión: <strong data-keep>MT</strong> es media tensión y <strong data-keep>BT</strong> es baja tensión. El número indica cuánto detalle tiene la medición.</p>
+<div class="article-table" role="region" aria-label="Tabla comparativa" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Opción</th><th scope="col">Energía</th><th scope="col">Potencia</th><th scope="col">Suele servir para</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">MT2 y BT2</th><td>Punta y fuera de punta</td><td>Punta y fuera de punta</td><td>Locales que bajan mucho su uso en la noche</td></tr>
+    <tr><th scope="row">MT3 y BT3</th><td>Punta y fuera de punta</td><td>La máxima del mes</td><td>Consumo parejo, con algo menos en punta</td></tr>
+    <tr><th scope="row">MT4 y BT4</th><td>Total del mes</td><td>La máxima del mes</td><td>Consumo parecido todo el día</td></tr>
+    <tr><th scope="row">BT5A</th><td>Punta y fuera de punta</td><td>No se mide</td><td>Demanda baja, con poco uso en punta</td></tr>
+    <tr><th scope="row">BT5B</th><td>Total del mes</td><td>No se mide</td><td>Locales chicos con demanda baja</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Presente en punta o fuera de punta</h2>
+<p>En las opciones MT3, MT4, BT3 y BT4, la distribuidora clasifica a cada cliente. Si tu demanda en horas de punta es alta frente a tu demanda máxima, quedas como <strong data-keep>presente en punta</strong> y pagas más por la potencia.</p>
+<p>Por eso, mover equipos fuera de las 18:00 a 23:00 puede bajar el recibo de dos formas: menos energía cara y una mejor clasificación.</p>
+
+<h2>Cómo saber si estás en la opción correcta</h2>
+<p>Hay dos señales para revisarla: el local sigue en la opción con la que abrió, o <a href="/recursos/blog/tarifa-electrica-operacion-real" class="accent-link">cambiaste horarios o equipos</a>.</p>
+<p>Para confirmarlo se comparan 12 meses de consumo y potencia con el precio de cada opción. El resultado depende de tu distribuidora, de tus horarios y de lo que tu medidor puede registrar.</p>
+<p>Con 50 locales son 50 comparaciones distintas, y hay que repetirlas cuando cambian los precios o la operación.</p>
+
+<h2>Reglas para pedir el cambio</h2>
+<ul>
+  <li>La opción elegida dura al menos un año.</li>
+  <li>Puedes cambiarla una sola vez durante ese período.</li>
+  <li>Si no pides nada, se renueva sola por otro año.</li>
+  <li>La distribuidora debe avisarte el término con 60 días de anticipación.</li>
+  <li>Tu medidor debe poder registrar lo que exige la nueva opción.</li>
+</ul>
+<p>Como solo tienes un cambio por período, conviene elegir con los datos a mano.</p>
+
+<h2>Preguntas frecuentes</h2>
+<div class="article-faq">
+  <details class="faq-item">
+    <summary>¿Cuáles son las horas de punta en Perú?</summary>
+    <div class="faq-answer"><p>De 18:00 a 23:00.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Qué diferencia hay entre MT3 y MT4?</summary>
+    <div class="faq-answer"><p>MT3 separa la energía de punta de la que usas fuera de punta. MT4 cobra toda la energía del mes a un solo precio. Las dos cobran la potencia máxima del mes.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Puedo cambiar de BT5B a BT3?</summary>
+    <div class="faq-answer"><p>Sí, si tu medidor cumple los requisitos. BT3 agrega un cobro por potencia, así que conviene comparar antes.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>¿Quién revisa la opción tarifaria de muchas sedes?</summary>
+    <div class="faq-answer"><p>Clickie compara cada sede con las demás opciones disponibles y gestiona el cambio con la distribuidora.</p></div>
+  </details>
+</div>
+
+<p><strong data-keep>¿Quieres confirmar que tu opción es la que más te conviene?</strong> <a href="https://clickie.io/pe/" class="accent-link">Revisa tus recibos con nosotros</a>.</p>
+
+<hr style="margin: 32px 0 20px; border: 0; border-top: 1px solid var(--gray-200);" />
+<p>Fuentes: <a href="https://www.osinergmin.gob.pe/Resoluciones/pdf/2009/NormaOpcionesTarifariasResolucionOSINERGMIN-182-2009-OS-CD.pdf" target="_blank" rel="noopener" class="accent-link">Osinergmin, norma de opciones tarifarias</a> · <a href="https://www2.osinergmin.gob.pe/publicacionesgrt/pdf/InfoOsinerg/Infosinergmin_noviembre_usuarios_2014.pdf" target="_blank" rel="noopener" class="accent-link">Osinergmin, tabla de opciones</a> · <a href="https://www.pluz.pe/content/dam/distribuidora-per%C3%BA-rebranding/documentos-pluz/personas/Trifolio%20Obligaciones%20Pluz%20Julio%202025.pdf" target="_blank" rel="noopener" class="accent-link">Pluz, obligaciones y derechos, julio de 2025</a></p>
+</div>
+</div>
+<!-- ARTICLE_CONTENT_END -->

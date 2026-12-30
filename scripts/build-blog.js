@@ -439,6 +439,30 @@ function buildBreadcrumbJsonLd(post) {
   };
 }
 
+// Preguntas frecuentes de la nota como FAQPage. Se activa con "faqSchema: true"
+// en blog-posts.js y toma el texto del bloque .article-faq, tal como se ve.
+function buildFaqJsonLd(post) {
+  const plain = (html) => stripTags(html.replace(/<\/?(?:a|strong)\b[^>]*>/g, ""))
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&");
+  const items = [...post.bodyHtml.matchAll(
+    /<details class="faq-item">\s*<summary>([\s\S]*?)<\/summary>\s*<div class="faq-answer">([\s\S]*?)<\/div>/g
+  )];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(([, question, answer]) => ({
+      "@type": "Question",
+      name: plain(question),
+      acceptedAnswer: { "@type": "Answer", text: plain(answer) }
+    }))
+  };
+}
+
 function renderArticlePage(post, allPosts, previousPost) {
   const relatedPosts = buildRelatedPosts(allPosts, post, 3);
   const share = buildShareUrls(post);
@@ -523,7 +547,7 @@ function renderArticlePage(post, allPosts, previousPost) {
   <link rel="stylesheet" href="${fontAwesomeStylesheet}" />
   <link rel="stylesheet" href="../../styles/main.css" />
   ${renderStructuredData(articleStructuredData)}
-  ${renderStructuredData(buildBreadcrumbJsonLd(post))}
+  ${renderStructuredData(buildBreadcrumbJsonLd(post))}${post.faqSchema ? `\n  ${renderStructuredData(buildFaqJsonLd(post))}` : ""}
 </head>
 <body>
 <div data-site-shell="mobile-menu"></div>
