@@ -207,13 +207,13 @@ module.exports = {
     {
       slug: "prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall",
       sourceFile: "content/blog-posts/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall.source",
-      title: "Prorrateos con baja visibilidad: cómo identificar desvíos energéticos en locales dentro de centros comerciales",
-      subtitle: "Cuando un local opera dentro de un centro comercial, la falta de medición directa puede esconder sobrecostos y desvíos difíciles de auditar.",
-      description: "Operar dentro de un mall puede ocultar sobrecostos eléctricos. Aprende a detectar desvíos y a auditar prorrateos con mejor criterio energético.",
+      title: "Luz en centros comerciales: cómo entender el cobro de tu local",
+      subtitle: "Cuando tu local está en un centro comercial, el cobro de electricidad funciona distinto. Conocer cómo se calcula ayuda a planificar mejor el gasto.",
+      description: "Cómo se reparte la electricidad en un centro comercial, qué datos ayudan a entender el cobro de tu local y cómo ordenarlo si tienes muchas tiendas.",
       categoryKey: "multisucursal",
       publishedAt: "2026-06-23",
       coverImage: "assets/blog/prorrateos-a-ciegas-la-ineficiencia-energetica-que-los-centros-comerciales-mall-cover.jpg",
-      coverAlt: "Prorrateos con baja visibilidad: cómo identificar desvíos energéticos en locales dentro de centros comerciales"
+      coverAlt: "Luz en centros comerciales: cómo entender el cobro de tu local"
     },
     {
       slug: "tarifa-electrica-operacion-real",
