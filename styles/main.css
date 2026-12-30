@@ -6362,7 +6362,7 @@ button.guia-card-cta:hover {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--secondary);
 }
 .blog-card-body h3 {
   font-size: var(--fs-body);
